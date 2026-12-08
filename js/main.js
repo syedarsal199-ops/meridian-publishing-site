@@ -534,13 +534,9 @@
       (function () {
         var ctrl = ('AbortController' in window) ? new AbortController() : null;
         var timer = setTimeout(function () { if (ctrl) { ctrl.abort(); } }, 3000);
-        fetch('https://ipapi.co/json/', ctrl ? { signal: ctrl.signal } : undefined)
-          .then(function (r) { return r.json(); })
-          .then(function (d) {
-            if (!d || d.error) { return; }
-            var parts = [d.city, d.region, d.country_name].filter(Boolean);
-            if (parts.length) { setHidden('location', parts.join(', ')); }
-          })
+        fetch('/api/geo', ctrl ? { signal: ctrl.signal } : undefined)
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) { if (d && d.label) { setHidden('location', d.label); } })
           .catch(function () {})
           .finally(function () { clearTimeout(timer); });
       })();
