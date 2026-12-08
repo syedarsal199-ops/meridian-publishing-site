@@ -522,6 +522,29 @@
     /* ---------- Contact form (Web3Forms) ---------- */
     var form = document.getElementById('contact-form');
     if (form) {
+      /* Context on every enquiry: where they are, and what page sent them. */
+      var setHidden = function (n, v) {
+        var el = form.querySelector('input[name="' + n + '"]');
+        if (el && v) { el.value = v; }
+      };
+      try { setHidden('timezone', Intl.DateTimeFormat().resolvedOptions().timeZone); } catch (e) {}
+      setHidden('source_page', window.location.href);
+      setHidden('referrer', document.referrer || 'Direct / no referrer');
+
+      (function () {
+        var ctrl = ('AbortController' in window) ? new AbortController() : null;
+        var timer = setTimeout(function () { if (ctrl) { ctrl.abort(); } }, 3000);
+        fetch('https://ipapi.co/json/', ctrl ? { signal: ctrl.signal } : undefined)
+          .then(function (r) { return r.json(); })
+          .then(function (d) {
+            if (!d || d.error) { return; }
+            var parts = [d.city, d.region, d.country_name].filter(Boolean);
+            if (parts.length) { setHidden('location', parts.join(', ')); }
+          })
+          .catch(function () {})
+          .finally(function () { clearTimeout(timer); });
+      })();
+
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         var ok = document.getElementById('form-ok');
