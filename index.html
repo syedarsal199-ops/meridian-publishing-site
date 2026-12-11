@@ -84,13 +84,37 @@
       </div>
     </div>
 
-    <div class="hero-art">
-      <div class="shelf">
-        <div class="vol vol-1"><i>Memoir</i><b>The Long Road Home</b></div>
-        <div class="vol vol-2"><i>Business</i><b>Built to Scale</b></div>
-        <div class="vol vol-3"><i>Self-Help</i><b>Quiet Confidence</b></div>
-        <div class="hero-badge"><b>You keep everything</b><span>Copyright, royalties, final say</span></div>
+    <div class="forge" id="forge">
+      <div class="forge-stage" id="forgeStage">
+        <div class="forge-book" id="forgeBook" data-genre="memoir">
+          <span class="fb-spine"></span>
+          <span class="fb-pages" aria-hidden="true"></span>
+          <div class="fb-front">
+            <span class="fb-kind" id="fbKind">A Memoir</span>
+            <span class="fb-title" id="fbTitle">The Story Only You Can Tell</span>
+            <span class="fb-rule"></span>
+            <span class="fb-author" id="fbAuthor">Your Name</span>
+            <span class="fb-imprint">Kingsley</span>
+          </div>
+        </div>
+        <span class="forge-shadow" aria-hidden="true"></span>
       </div>
+
+      <form class="forge-form" id="forgeForm" autocomplete="off">
+        <p class="forge-hint">Try it &mdash; see your book before a word is written</p>
+        <label class="fsr" for="fTitle">Working title</label>
+        <input id="fTitle" type="text" maxlength="48" placeholder="Your working title">
+        <label class="fsr" for="fName">Your name</label>
+        <input id="fName" type="text" maxlength="28" placeholder="Your name">
+        <div class="forge-genres" role="radiogroup" aria-label="Genre">
+          <button type="button" class="on" data-g="memoir">Memoir</button>
+          <button type="button" data-g="business">Business</button>
+          <button type="button" data-g="fiction">Fiction</button>
+          <button type="button" data-g="selfhelp">Self-help</button>
+        </div>
+        <a class="forge-go" id="forgeGo" href="contact.html">Make this book real
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h15M13.2 5.7 19.5 12l-6.3 6.3"/></svg></a>
+      </form>
     </div>
   </div>
 </section>
@@ -393,17 +417,42 @@
   </div>
 </section>
 
-<section class="band band--tight">
+<section class="letter-band" id="letter">
   <div class="wrap">
-    <div class="cta" data-anim="zoom">
-      <div>
-        <h2 class="d3">Tell us about the book you have been meaning to write.</h2>
-        <p>A free 30-minute call, an honest assessment, and a written quote within one business day. No obligation, and no pressure to decide on the call.</p>
+    <form class="letter" id="letterForm" novalidate>
+      <input type="hidden" name="access_key" value="307f2c89-419b-497c-bf96-809ca13726a1">
+      <input type="hidden" name="subject" value="New letter from the homepage — kingsleybookpublishers.com">
+      <input type="hidden" name="from_name" value="Kingsley Website">
+      <input type="checkbox" name="botcheck" class="fsr" tabindex="-1" autocomplete="off">
+
+      <p class="letter-date" id="letterDate"></p>
+      <p class="letter-salute">Dear Kingsley,</p>
+
+      <p class="letter-body">
+        My name is <span class="blank"><label class="fsr" for="lName">Your name</label><input id="lName" name="name" required placeholder="your name" size="12"><span class="punc">.</span></span>
+        I want to write
+        <span class="blank blank--sel"><label class="fsr" for="lKind">Kind of book</label><select id="lKind" name="book_type">
+          <option>a memoir</option><option>a business book</option><option>a novel</option>
+          <option>a self-help book</option><option>a children&rsquo;s book</option><option>something else</option>
+        </select></span>
+        about <span class="blank blank--wide"><label class="fsr" for="lAbout">What it is about</label><input id="lAbout" name="about" required placeholder="what it&rsquo;s about" size="22"><span class="punc">.</span></span>
+        Right now I have
+        <span class="blank blank--sel"><label class="fsr" for="lStage">Where it stands</label><select id="lStage" name="stage">
+          <option>just the idea</option><option>notes and an outline</option>
+          <option>a partial draft</option><option>a finished manuscript</option>
+        </select><span class="punc">.</span></span>
+        You can reach me at <span class="blank blank--wide"><label class="fsr" for="lEmail">Email</label><input id="lEmail" name="email" type="email" required placeholder="your email" size="20"><span class="punc">.</span></span>
+      </p>
+
+      <div class="letter-foot">
+        <p class="letter-sign">Sincerely,<br><span id="letterSig">&nbsp;</span></p>
+        <button type="submit" class="letter-send" id="letterSend">
+          <span>Seal &amp; send</span><i class="seal" aria-hidden="true"></i>
+        </button>
       </div>
-      <div>
-        <a href="contact.html" class="btn btn--gold">Request your quote <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h15M13.2 5.7 19.5 12l-6.3 6.3"/></svg></a>
-      </div>
-    </div>
+      <p class="letter-note">We reply within one business day with an honest view and a written quote. Free, and no obligation.</p>
+      <p class="letter-status" id="letterStatus" role="status" aria-live="polite"></p>
+    </form>
   </div>
 </section>
 
@@ -458,6 +507,7 @@
 </footer>
 
 <script src="js/main.js"></script>
+<script src="js/concepts.js" defer></script>
 <script src="js/scene.js" defer></script>
 </body>
 </html>

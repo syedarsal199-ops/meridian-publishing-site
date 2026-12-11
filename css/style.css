@@ -2853,3 +2853,169 @@ input[type="range"]#wc { width: 100%; accent-color: var(--gold); height: 26px; c
 }
 .stage-panel { position: relative; }
 #stage { height: 100vh; min-height: 560px; }
+
+/* ==========================================================================
+   HERO — the forge: type a title, watch your book exist
+   ========================================================================== */
+.fsr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.forge { display:grid; gap:26px; justify-items:center; min-width:0; }
+.forge-stage { position:relative; perspective:1400px; width:100%; display:grid; place-items:center; padding-top:8px; }
+.forge-book {
+  --c1:#3b2a1f; --c2:#1c130e; --ink:#f0e2c8; --accent:#c79a42;
+  position:relative; width:min(250px,62vw); aspect-ratio:5/7.4;
+  transform-style:preserve-3d;
+  transform:rotateY(-24deg) rotateX(6deg);
+  transition:transform .9s var(--ease-out);
+}
+.forge-book[data-genre="business"] { --c1:#1f3042; --c2:#0c141e; --ink:#e1eaf3; --accent:#d9596a; }
+.forge-book[data-genre="fiction"]  { --c1:#2b2450; --c2:#120e2a; --ink:#e6e0fa; --accent:#c79a42; }
+.forge-book[data-genre="selfhelp"] { --c1:#8e1f2f; --c2:#4a0e19; --ink:#fbeee8; --accent:#f3dba4; }
+.fb-front {
+  position:absolute; inset:0; border-radius:2px 7px 7px 2px;
+  display:flex; flex-direction:column; padding:26px 22px 20px 30px;
+  background:
+    radial-gradient(120% 70% at 80% 0%, rgba(255,255,255,.12), transparent 55%),
+    linear-gradient(160deg,var(--c1),var(--c2));
+  color:var(--ink);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06), 30px 40px 60px -26px rgba(23,18,15,.55);
+  transition:background .7s var(--ease);
+}
+.fb-front::before { /* spine crease */
+  content:''; position:absolute; left:0; top:0; bottom:0; width:14px;
+  background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(255,255,255,.1) 60%,rgba(0,0,0,.18));
+}
+.fb-spine { position:absolute; left:0; top:0; bottom:0; width:34px; transform-origin:left;
+  transform:rotateY(90deg) translateX(-34px); background:var(--c2); }
+.fb-pages { position:absolute; right:-14px; top:5px; bottom:5px; width:16px;
+  transform-origin:left; transform:rotateY(90deg) translateZ(-1px);
+  background:repeating-linear-gradient(90deg,#efe7da 0 1px,#d7cdbd 1px 2px); }
+.fb-kind { font-size:.6rem; letter-spacing:.24em; text-transform:uppercase; opacity:.72; }
+.fb-title {
+  margin-top:auto; font-family:var(--display); font-weight:600;
+  font-size:clamp(1.25rem,2.4vw,1.6rem); line-height:1.08; letter-spacing:-.01em;
+  overflow-wrap:anywhere; text-wrap:balance;
+}
+.fb-rule { display:block; width:42px; height:2px; background:var(--accent); margin:16px 0 12px; }
+.fb-author { font-size:.74rem; letter-spacing:.16em; text-transform:uppercase; opacity:.86; }
+.fb-imprint { margin-top:22px; font-family:var(--display); font-size:.72rem; font-style:italic; opacity:.55; }
+.forge-shadow { width:70%; height:22px; margin-top:-6px; border-radius:50%;
+  background:radial-gradient(closest-side,rgba(23,18,15,.32),transparent); filter:blur(4px); }
+.forge-book.pulse { animation:forgePulse .5s var(--ease-out); }
+@keyframes forgePulse { 50% { transform:rotateY(-18deg) rotateX(4deg) scale(1.025); } }
+
+.forge-form {
+  width:100%; max-width:380px; display:grid; gap:10px;
+  background:var(--paper); border:1px solid var(--rule); border-radius:var(--r-lg);
+  padding:18px; box-shadow:0 20px 44px -30px rgba(23,18,15,.35);
+}
+.forge-hint { font-size:.74rem; letter-spacing:.06em; color:var(--text-faint); margin:0 0 2px; }
+.forge-form input {
+  width:100%; padding:11px 13px; border:1px solid var(--rule-strong); border-radius:var(--r);
+  background:#fff; font:inherit; font-size:.95rem; color:var(--ink);
+}
+.forge-form input:focus-visible { outline:2px solid var(--gold); outline-offset:1px; }
+.forge-genres { display:flex; flex-wrap:wrap; gap:6px; }
+.forge-genres button {
+  flex:1 1 auto; padding:8px 10px; border-radius:999px; border:1px solid var(--rule-strong);
+  background:transparent; font:inherit; font-size:.8rem; color:var(--text-soft); cursor:pointer;
+  transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease);
+}
+.forge-genres button.on { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+.forge-genres button:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+.forge-go {
+  display:flex; justify-content:center; align-items:center; gap:9px; margin-top:4px;
+  padding:13px; border-radius:var(--r); background:var(--gold); color:#fff;
+  font-weight:600; font-size:.93rem; transition:background .3s var(--ease);
+}
+.forge-go svg { width:17px; height:17px; }
+.forge-go:hover { background:#711724; }
+
+@media (prefers-reduced-motion: reduce) { .forge-book { transition:none; } .forge-book.pulse { animation:none; } }
+
+/* ==========================================================================
+   CLOSING — Dear Kingsley: a letter, not a form
+   ========================================================================== */
+.letter-band {
+  padding-block:clamp(64px,8vw,120px);
+  background:
+    radial-gradient(50% 60% at 50% 0%, rgba(142,31,47,.08), transparent 70%),
+    var(--paper-2);
+}
+.letter {
+  position:relative; max-width:760px; margin:0 auto;
+  padding:clamp(32px,5vw,64px) clamp(24px,5vw,70px);
+  background:#fffdf9;
+  border:1px solid var(--rule);
+  box-shadow:0 2px 0 #f3ede2, 0 4px 0 #ece4d6, 0 40px 80px -46px rgba(23,18,15,.45);
+  /* faint writing-paper lines */
+  background-image:repeating-linear-gradient(180deg, transparent 0 41px, rgba(142,31,47,.06) 41px 42px);
+  background-position:0 26px;
+}
+.letter::before { /* margin rule */
+  content:''; position:absolute; top:0; bottom:0; left:clamp(14px,3vw,40px); width:1px;
+  background:rgba(142,31,47,.18);
+}
+.letter-date { text-align:right; font-size:.82rem; color:var(--text-faint); font-style:italic; margin:0; }
+.letter-salute {
+  margin:22px 0 14px; font-family:var(--display); font-size:clamp(1.5rem,3vw,2rem);
+  font-style:italic; color:var(--ink);
+}
+.letter-body {
+  margin:0; font-family:var(--display); font-size:clamp(1.12rem,2.1vw,1.42rem);
+  line-height:2.05; color:var(--text);
+}
+.blank { position:relative; display:inline-block; }
+.blank input, .blank select {
+  font:inherit; font-style:italic; color:var(--gold);
+  background:transparent; border:0; border-bottom:1.5px dashed var(--rule-strong);
+  padding:0 4px 1px; min-width:7ch; max-width:100%;
+  transition:border-color .3s var(--ease), background .3s var(--ease);
+}
+.blank select { cursor:pointer; padding-right:2px; }
+.blank input::placeholder { color:var(--text-faint); opacity:.8; }
+.blank input:focus, .blank select:focus {
+  outline:none; border-bottom:1.5px solid var(--gold); background:var(--gold-wash);
+}
+.blank input:not(:placeholder-shown) { border-bottom-style:solid; border-bottom-color:var(--gold); }
+.blank--wide input { min-width:14ch; }
+
+.letter-foot { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:20px; margin-top:30px; }
+.letter-sign { margin:0; font-family:var(--display); font-size:1.1rem; color:var(--text); line-height:1.6; }
+.letter-sign span { font-style:italic; font-size:1.5rem; color:var(--gold); }
+.letter-send {
+  display:inline-flex; align-items:center; gap:14px; cursor:pointer;
+  padding:12px 14px 12px 24px; border:0; border-radius:999px;
+  background:var(--ink); color:var(--paper); font:inherit; font-weight:600; font-size:.95rem;
+  transition:transform .3s var(--ease-out), background .3s var(--ease);
+}
+.letter-send:hover { background:#2b2320; transform:translateY(-2px); }
+.letter-send:focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
+.seal {
+  width:38px; height:38px; border-radius:50%; display:grid; place-items:center;
+  background:radial-gradient(circle at 34% 30%,#b02c40,#6b1522 72%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2);
+}
+.seal::before { content:''; width:12px; height:12px; background:rgba(255,255,255,.88);
+  clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%); }
+.letter-send.sending .seal { animation:sealSpin 1s linear infinite; }
+@keyframes sealSpin { to { transform:rotate(360deg); } }
+.letter-note { margin:22px 0 0; font-size:.86rem; color:var(--text-faint); }
+.letter-status { margin:10px 0 0; font-size:.92rem; font-weight:600; min-height:1.2em; }
+.letter-status.ok { color:#2d6a4f; } .letter-status.bad { color:var(--gold); }
+
+.letter.sent .letter-body, .letter.sent .letter-foot, .letter.sent .letter-note { opacity:.4; pointer-events:none; }
+.letter.sent::after {
+  content:'Received'; position:absolute; right:clamp(20px,5vw,60px); top:clamp(60px,9vw,110px);
+  transform:rotate(-12deg); padding:8px 18px; border:3px double var(--gold);
+  font-family:var(--display); font-size:1.4rem; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--gold); border-radius:6px; opacity:.85;
+  animation:stamp .45s var(--ease-out);
+}
+@keyframes stamp { from { transform:rotate(-12deg) scale(1.8); opacity:0; } }
+@media (max-width:560px) {
+  .letter-body { line-height:1.95; }
+  .blank--wide input { min-width:10ch; }
+}
+@media (prefers-reduced-motion: reduce) { .letter.sent::after { animation:none; } .letter-send.sending .seal { animation:none; } }
+.blank { white-space: nowrap; }
+.blank .punc { font-style: normal; color: var(--text); }
