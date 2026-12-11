@@ -3416,3 +3416,88 @@ input[type="range"]#wc { width: 100%; accent-color: var(--gold); height: 26px; c
   .ring-cap { background: linear-gradient(0deg, rgba(13,10,9,.9), transparent); }
   .ring-hint { display: none; }
 }
+
+/* ==========================================================================
+   Terms, upgraded — linked list, depth parallax, entrance, ownership meter
+   ========================================================================== */
+/* the readable list now leads, so the old plain fallback is retired */
+.tart-plain { display: none !important; }
+.terms { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 4px; }
+.term { width: 100%; display: grid; grid-template-columns: 18px minmax(0,1fr); gap: 14px; align-items: start;
+  text-align: left; padding: 11px 14px 11px 12px; border: 0; border-radius: 10px; background: transparent;
+  font: inherit; font-size: .95rem; line-height: 1.5; color: var(--text-soft); cursor: pointer;
+  transition: background .3s var(--ease), color .3s var(--ease), transform .35s var(--ease-out); }
+.term b { color: var(--ink); font-weight: 600; }
+.term i { width: 11px; height: 11px; margin-top: 6px; background: var(--rule-strong);
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  transition: background .3s, transform .45s var(--ease-out); }
+.term:hover, .term:focus-visible, .term.on { background: #fff; color: var(--text); transform: translateX(4px);
+  box-shadow: 0 12px 26px -18px rgba(23,18,15,.35); outline: none; }
+.term.on i, .term:hover i { background: var(--gold); transform: rotate(45deg) scale(1.25); }
+.term:focus-visible { box-shadow: 0 0 0 2px var(--gold); }
+
+/* depth: each layer drifts by its own --z when the cursor moves */
+.tart { --mx: 0; --my: 0; }
+.tart > * { translate: calc(var(--mx) * var(--z, 0) * 1px) calc(var(--my) * var(--z, 0) * 1px);
+  transition: translate .5s var(--ease-out), opacity .55s var(--ease), scale .5s var(--ease-out), filter .5s; }
+
+/* entrance: lines draw, the card rises, the pieces pop in */
+.tart-lines path, .tart-lines circle { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s cubic-bezier(.6,.1,.2,1); }
+.tart-lines circle:nth-of-type(1) { transition-delay: .25s; } .tart-lines circle:nth-of-type(2) { transition-delay: .5s; }
+.colophon.in .tart-lines path, .colophon.in .tart-lines circle { stroke-dashoffset: 0; }
+.tart .tcard, .tart .tpill, .tart .tmini, .tart .tav { opacity: 0; scale: .9; }
+.colophon.in .tart .tcard, .colophon.in .tart .tpill, .colophon.in .tart .tmini, .colophon.in .tart .tav { opacity: 1; scale: 1; }
+.tart > [style*="--o"] { transition-delay: calc(.5s + var(--o) * .16s); }
+.colophon.in .tart > [style*="--o"] { transition-delay: 0s, calc(.5s + var(--o) * .16s), calc(.5s + var(--o) * .16s), 0s; }
+
+/* linked highlight: point at a term, its piece of the artwork answers */
+.colophon[data-active] .tart > [data-term], .colophon[data-active] .tcard [data-term] { transition-delay: 0s; }
+.colophon[data-active] .tart > .tpill, .colophon[data-active] .tart > .tmini, .colophon[data-active] .tart > .tav { opacity: .38; filter: saturate(.4); }
+.colophon[data-active="approve"] .tart > [data-term="approve"],
+.colophon[data-active="share"]   .tart > [data-term="share"],
+.colophon[data-active="reply"]   .tart > [data-term="reply"],
+.colophon[data-active="free"]    .tart > [data-term="free"] {
+  opacity: 1; filter: none; scale: 1.09; z-index: 9;
+  box-shadow: 0 0 0 3px rgba(142,31,47,.22), 0 22px 40px -14px rgba(142,31,47,.45); }
+.tcard [data-term] { border-radius: 8px; transition: background .4s var(--ease), box-shadow .4s var(--ease); }
+.colophon[data-active="own"]   .tcard [data-term="own"],
+.colophon[data-active="share"] .tcard [data-term="share"] { background: var(--gold-wash); box-shadow: 0 0 0 6px var(--gold-wash); }
+
+/* the card itself */
+.tcard--main { padding: 16px 18px 16px; }
+.tcard-head em { margin-left: auto; font-style: normal; font-size: .58rem; letter-spacing: .16em; text-transform: uppercase; color: var(--text-faint); }
+.tbook { display: grid; grid-template-columns: 74px minmax(0,1fr); gap: 14px; align-items: center;
+  padding: 10px; margin: 0 -4px; border-radius: 10px; background: linear-gradient(120deg, #f7f1e7, #fbf8f2); }
+.tbook img { width: 74px; height: auto; display: block; border-radius: 2px 4px 4px 2px;
+  box-shadow: 8px 12px 20px -8px rgba(23,18,15,.45); transform: rotate(-3deg); }
+.tbook i { display: block; font-style: normal; font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; color: var(--text-faint); }
+.tbook b { display: block; margin-top: 3px; font-family: var(--hand); font-size: 1.35rem; color: var(--gold); line-height: 1; }
+.tbook span { display: block; margin-top: 6px; font-family: var(--display); font-size: .9rem; color: var(--ink); }
+.tcard-rows { margin-top: 10px; }
+.tshare { margin-top: 10px; padding: 10px 4px 2px; }
+.tshare-top { display: flex; justify-content: space-between; align-items: baseline; font-size: .72rem; color: var(--text-soft); }
+.tshare-top b { font-family: var(--display); font-size: 1.35rem; color: var(--gold); font-variant-numeric: tabular-nums; }
+.tshare-bar { height: 8px; margin-top: 6px; border-radius: 99px; background: var(--paper-2); overflow: hidden; }
+.tshare-bar i { display: block; height: 100%; width: 0; border-radius: inherit;
+  background: linear-gradient(90deg, var(--gold), var(--gold-bright)); transition: width 1.8s cubic-bezier(.3,.7,.2,1) 1.2s; }
+.colophon.in .tshare-bar i { width: 100%; }
+.tshare-foot { display: flex; justify-content: space-between; margin-top: 6px; font-size: .62rem; color: var(--text-faint); }
+.tart { min-height: 470px; }
+
+@media (max-width: 820px) { .terms { margin-top: 20px; } }
+@media (prefers-reduced-motion: reduce) {
+  .tart > * { transition: none; translate: none; }
+  .tart-lines path, .tart-lines circle { stroke-dashoffset: 0; transition: none; }
+  .tart .tcard, .tart .tpill, .tart .tmini, .tart .tav { opacity: 1; scale: 1; }
+  .tshare-bar i { width: 100%; transition: none; }
+}
+/* re-composed around the taller agreement card */
+.tart { aspect-ratio: auto; height: 590px; min-height: 0; }
+.tcard--main { left: 25%; top: 11%; width: 55%; }
+.tpill--1 { left: 0; top: 1%; right: auto; bottom: auto; }
+.tpill--2 { right: 0; left: auto; top: 3%; bottom: auto; }
+.tpill--3 { left: 0; bottom: 6%; top: auto; right: auto; }
+.tmini { right: 0; bottom: 0; top: auto; }
+.tav { left: 3%; top: 36%; }
+@media (max-width: 1180px) { .tcard--main { left: 18%; width: 64%; } }
+@media (max-width: 820px) { .tart { display: none; } }
