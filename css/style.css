@@ -3019,3 +3019,20 @@ input[type="range"]#wc { width: 100%; accent-color: var(--gold); height: 26px; c
 @media (prefers-reduced-motion: reduce) { .letter.sent::after { animation:none; } .letter-send.sending .seal { animation:none; } }
 .blank { white-space: nowrap; }
 .blank .punc { font-style: normal; color: var(--text); }
+
+/* slider: real cover art, uncropped, over a blurred copy of itself */
+.cover.has-art{padding:0;background:#0d0a09}
+.cover.has-art .art-bg{position:absolute;inset:-12%;width:124%;height:124%;object-fit:cover;
+  filter:blur(18px) saturate(1.1) brightness(.55);z-index:0}
+.cover.has-art .art{position:absolute;inset:0;margin:auto;width:auto;height:100%;max-width:100%;
+  object-fit:contain;z-index:1;filter:drop-shadow(0 10px 22px rgba(0,0,0,.55))}
+/* the artwork carries its own title, so the drawn type stands down */
+.cover.has-art > i,.cover.has-art > div{display:none}
+
+/* shelves with real artwork: books keep their natural proportions */
+.bk--art { width: auto; }
+.bk--art .bk-cover { padding: 0; aspect-ratio: auto; height: 280px; background: none;
+  border-radius: 2px 5px 5px 2px; }
+.bk--art .bk-cover img { display: block; height: 100%; width: auto; border-radius: inherit; }
+.bk--art .bk-meta { max-width: 240px; }
+@media (max-width: 700px) { .bk--art .bk-cover { height: 210px; } }

@@ -522,25 +522,6 @@
     /* ---------- Contact form (Web3Forms) ---------- */
     var form = document.getElementById('contact-form');
     if (form) {
-      /* Context on every enquiry: where they are, and what page sent them. */
-      var setHidden = function (n, v) {
-        var el = form.querySelector('input[name="' + n + '"]');
-        if (el && v) { el.value = v; }
-      };
-      try { setHidden('timezone', Intl.DateTimeFormat().resolvedOptions().timeZone); } catch (e) {}
-      setHidden('source_page', window.location.href);
-      setHidden('referrer', document.referrer || 'Direct / no referrer');
-
-      (function () {
-        var ctrl = ('AbortController' in window) ? new AbortController() : null;
-        var timer = setTimeout(function () { if (ctrl) { ctrl.abort(); } }, 3000);
-        fetch('/api/geo', ctrl ? { signal: ctrl.signal } : undefined)
-          .then(function (r) { return r.ok ? r.json() : null; })
-          .then(function (d) { if (d && d.label) { setHidden('location', d.label); } })
-          .catch(function () {})
-          .finally(function () { clearTimeout(timer); });
-      })();
-
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         var ok = document.getElementById('form-ok');
@@ -612,30 +593,14 @@
   ];
 
   var BOOKS = {
-    memoir:[['The Long Road Home','','Cover design'],['Rooted','','Cover &amp; interior'],
-            ['Salt and Smoke','','Cover, print &amp; ebook'],['The Year of Quiet','','Cover design'],
-            ['Letters I Never Sent','','Cover &amp; interior'],['Crossing the Divide','','Cover, print &amp; ebook']],
-    business:[['Built to Scale','','Cover design'],["The Founder's Playbook",'','Cover &amp; interior'],
-            ['Quiet Leverage','','Cover &amp; interior'],['The Margin Habit','','Cover, print &amp; ebook'],
-            ['Hire Slow, Fire Kind','','Cover design'],['Signal Over Noise','','Cover &amp; interior']],
-    selfhelp:[['Quiet Confidence','','Cover, print &amp; ebook'],['Letting Go, Moving On','','Cover design'],
-            ['The Small Hours','','Cover &amp; interior'],['Begin Again, Slowly','','Cover, print &amp; ebook'],
-            ['Permission Granted','','Cover design'],['The Honest Inventory','','Cover &amp; interior']],
-    fantasy:[['Ashes of Eldermoor','','Cover, print &amp; ebook'],['The Hollow Crown','','Cover design'],
-            ['Saltbound','','Cover &amp; interior'],['The Last Cartographer','','Cover, print &amp; ebook'],
-            ['Thornfield Rising','','Cover design'],['Wyrmsong','','Cover &amp; interior']],
-    thriller:[['The Last Signal','','Cover, print &amp; ebook'],['Nine Days in Riga','','Cover design'],
-            ['The Quiet Room','','Cover &amp; interior'],['Cold Open','','Cover, print &amp; ebook'],
-            ['The Understudy','','Cover design'],['Blackwater Exit','','Cover &amp; interior']],
-    romance:[['The Second Letter','','Cover, print &amp; ebook'],['Marigold Season','','Cover design'],
-            ['Borrowed Summers','','Cover &amp; interior'],['The Understanding','','Cover, print &amp; ebook'],
-            ['Two Weeks in Lisbon','','Cover design'],['Late to the Party','','Cover &amp; interior']],
-    children:[['The Boy Who Counted Stars','','Cover, print &amp; ebook'],['Mabel and the Moon Fox','','Cover design'],
-            ['Where the Kites Go','','Cover &amp; interior'],['The Bravest Small Thing','','Cover, print &amp; ebook'],
-            ['One More Sleep','','Cover design'],['The Lighthouse Cat','','Cover &amp; interior']],
-    nonfic:[['The Bread Archive','','Cover, print &amp; ebook'],['Recipes From Home','','Cover design'],
-            ['Concrete and Memory','','Cover &amp; interior'],['A Short History of Doubt','','Cover, print &amp; ebook'],
-            ['The Tide Tables','','Cover design'],['Hand, Tool, Object','','Cover &amp; interior']]
+    memoir:[['The Long Road Home','','Cover design','images/covers/long-road-home.webp'],['Letters from Kano','','Cover &amp; interior','images/covers/letters-from-kano.webp'],['Rooted','','Cover &amp; interior'],['Salt and Smoke','','Cover, print &amp; ebook'],['The Year of Quiet','','Cover design'],['Crossing the Divide','','Cover, print &amp; ebook']],
+    business:[['Built to Scale','','Cover design','images/covers/built-to-scale.webp'],["The Founder's Playbook",'','Cover &amp; interior'],['Quiet Leverage','','Cover &amp; interior'],['The Margin Habit','','Cover, print &amp; ebook'],['Hire Slow, Fire Kind','','Cover design'],['Signal Over Noise','','Cover &amp; interior']],
+    selfhelp:[['Quiet Confidence','','Cover, print &amp; ebook','images/covers/quiet-confidence.webp'],['The Steady Hour','','Cover &amp; interior','images/covers/steady-hour.webp'],['Letting Go, Moving On','','Cover design'],['Begin Again, Slowly','','Cover, print &amp; ebook'],['Permission Granted','','Cover design'],['The Honest Inventory','','Cover &amp; interior']],
+    fantasy:[['Ashes of Eldermoor','','Cover, print &amp; ebook'],['The Hollow Crown','','Cover design'],['Saltbound','','Cover &amp; interior'],['The Last Cartographer','','Cover, print &amp; ebook'],['Thornfield Rising','','Cover design'],['Wyrmsong','','Cover &amp; interior']],
+    thriller:[['The Tenth Witness','','Cover, print &amp; ebook','images/covers/tenth-witness.webp'],['Cold Harbour','','Cover design','images/covers/cold-harbour.webp'],['The Quiet Room','','Cover &amp; interior'],['Cold Open','','Cover, print &amp; ebook'],['The Understudy','','Cover design'],['Blackwater Exit','','Cover &amp; interior']],
+    romance:[['Emberwright','','Cover, print &amp; ebook','images/covers/emberwright.webp'],['The Lighthouse Year','','Cover design','images/covers/lighthouse-year.webp'],['Borrowed Summers','','Cover &amp; interior'],['The Understanding','','Cover, print &amp; ebook'],['Two Weeks in Lisbon','','Cover design'],['Late to the Party','','Cover &amp; interior']],
+    children:[['The Boy Who Counted Stars','','Cover, print &amp; ebook'],['Mabel and the Moon Fox','','Cover design'],['Where the Kites Go','','Cover &amp; interior'],['The Bravest Small Thing','','Cover, print &amp; ebook'],['One More Sleep','','Cover design'],['The Lighthouse Cat','','Cover &amp; interior']],
+    nonfic:[['Hands That Build','','Cover, print &amp; ebook','images/covers/hands-that-build.webp'],['Table for Twelve','','Cover design','images/covers/table-for-twelve.webp'],['Concrete and Memory','','Cover &amp; interior'],['A Short History of Doubt','','Cover, print &amp; ebook'],['The Tide Tables','','Cover design'],['Hand, Tool, Object','','Cover &amp; interior']]
   };
 
   var railEl   = document.getElementById('rail');
@@ -681,7 +646,8 @@
     railEl.innerHTML = list.map(function(b){
       return '<article class="slide">'
         + '<div class="cover '+g.cls+(b[3]?' has-art':'')+'">'
-        +   (b[3] ? '<img src="'+b[3]+'" alt="" loading="lazy">' : '')
+        +   (b[3] ? '<img class="art-bg" src="'+b[3]+'" alt="" aria-hidden="true" loading="lazy">'
+                  + '<img class="art" src="'+b[3]+'" alt="'+b[0]+' cover" loading="lazy">' : '')
         +   '<span class="bloom"></span>'
         +   '<span class="glyph">'+b[0].replace(/^(The|A|An)\s+/i,'').charAt(0)+'</span>'
         +   '<span class="frame"></span>'
