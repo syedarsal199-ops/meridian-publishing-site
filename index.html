@@ -16,7 +16,7 @@
 <meta name="theme-color" content="#17120f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600;700&family=Caveat:wght@500;700&family=Courier+Prime&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M25 43 L25 20 L34.5 32 L50 12 L65.5 32 L75 20 L75 43 Z' fill='%238e1f2f'/><rect x='27' y='46' width='46' height='4.4' rx='1.4' fill='%238e1f2f'/><path d='M50 58 C42 53.3 31 51.9 20.8 53.1 L20.8 80 C31 78.8 42 80.2 50 85 Z' fill='%23a82c3c'/><path d='M50 58 C58 53.3 69 51.9 79.2 53.1 L79.2 80 C69 78.8 58 80.2 50 85 Z' fill='%23a82c3c'/><path d='M48.9 59.1 C41.6 54.7 31.4 53.4 22.6 54.5 L22.6 77.8 C31.4 76.7 41.6 78.1 48.9 82.6 Z' fill='%2317120f'/><path d='M51.1 59.1 C58.4 54.7 68.6 53.4 77.4 54.5 L77.4 77.8 C68.6 76.7 58.4 78.1 51.1 82.6 Z' fill='%2317120f'/></svg>">
 <script type="application/ld+json">
@@ -101,6 +101,7 @@
       </div>
 
       <form class="forge-form" id="forgeForm" autocomplete="off">
+        <span class="scribble" aria-hidden="true">go on, type<br>your title<svg viewBox="0 0 120 60"><path d="M6 8 C 40 6, 70 18, 92 40" /><path d="M80 40 L 93 41 L 90 28" /></svg></span>
         <p class="forge-hint">Try it &mdash; see your book before a word is written</p>
         <label class="fsr" for="fTitle">Working title</label>
         <input id="fTitle" type="text" maxlength="48" placeholder="Your working title">
@@ -226,6 +227,50 @@
       </section>
   </div>
 </div>
+
+<section class="edit-band" id="the-edit">
+  <div class="wrap">
+    <div class="edit-head" data-anim="up">
+      <p class="eyebrow">The craft, up close</p>
+      <h2 class="d2">Every sentence gets<br>a second pair of hands.</h2>
+      <p class="body-copy">On the left, a typical first draft with our editor&rsquo;s pen still on it.
+      On the right, the same three paragraphs after the edit, set as they would appear in your book. <span class="edit-sample">A sample, written to show the method.</span></p>
+    </div>
+
+    <div class="edit" id="edit">
+      <div class="edit-pane edit-draft">
+        <span class="clip" aria-hidden="true"></span><span class="edit-tag">Your draft</span>
+        <div class="ms">
+          <p><del style="--d:0">It was a very cold morning in</del> <ins style="--d:1">The</ins> winter of 1987<del style="--d:2">, when</del>
+          my father, <del style="--d:3">who was a man who never really said very much at all,</del><ins style="--d:4">a man of few words,</ins>
+          decided <del style="--d:5">that he was going</del> to teach me <del style="--d:6">how</del> to drive the old truck <del style="--d:7">that sat</del> in the yard.</p>
+          <p><span class="circ" style="--d:8">I was really scared.</span> <del style="--d:9">I think I was scared because</del> the truck was huge and I was
+          only twelve <del style="--d:10">years old and I had never driven anything before in my life</del>.</p>
+          <p>He didn&rsquo;t say anything when I stalled it. He just looked out the window, and that was
+          how I knew he was proud.</p>
+        </div>
+        <div class="notes" aria-hidden="true">
+          <span class="note" style="--d:4">tighten &mdash; trust<br>the reader</span>
+          <span class="note" style="--d:9">show, don&rsquo;t tell!<br><small>what do his hands do?</small></span>
+          <span class="note note--keep" style="--d:11">keep this.<br>this is the book.</span>
+        </div>
+      </div>
+
+      <div class="edit-pane edit-clean" aria-hidden="true">
+        <span class="edit-tag edit-tag--r">After our edit</span>
+        <div class="typeset">
+          <p style="--l:1" class="dropcap">The winter of 1987, my father, a man of few words, decided to teach me to drive
+          the old truck in the yard.</p>
+          <p style="--l:2">I was twelve. The truck was enormous, and my hands would not stop shaking on the wheel.</p>
+          <p style="--l:3">When I stalled it, he said nothing. He looked out of the window, and that was how I knew
+          he was proud.</p>
+          <span class="ts-folio">&mdash; 14 &mdash;</span>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="edit-replay" id="editReplay">&#8635; Watch the edit again</button>
+  </div>
+</section>
 
 <section class="band workband">
   <div class="wrap">

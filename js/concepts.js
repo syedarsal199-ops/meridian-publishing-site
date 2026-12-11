@@ -195,3 +195,18 @@
   opts.forEach(function (o) { o.addEventListener('change', update); });
   update();
 })();
+
+/* ---------------- The edit: red pen draws in, then the page typesets ---------------- */
+(function () {
+  var ed = document.getElementById('edit'), again = document.getElementById('editReplay');
+  if (!ed) return;
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { ed.classList.add('seen'); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { ed.classList.add('seen'); io.disconnect(); } });
+  }, { threshold: 0.3 });
+  io.observe(ed);
+  if (again) again.addEventListener('click', function () {
+    ed.classList.remove('seen'); void ed.offsetWidth;
+    setTimeout(function () { ed.classList.add('seen'); }, 80);
+  });
+})();
