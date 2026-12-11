@@ -144,6 +144,12 @@
       </div>
     </div>
 
+    <div class="kshelf" id="shelf" aria-label="The twelve services as books on a shelf" data-anim="up">
+      <p class="kshelf-hint" aria-hidden="true">Pull a book off the shelf</p>
+      <div class="kshelf-row" id="shelfRow"></div>
+      <div class="kshelf-plank" aria-hidden="true"></div>
+    </div>
+
     <div class="cat" data-anim="up">
       <ol class="cat-list" id="catList">
         <li><button type="button" class="cat-item" data-i="0" aria-controls="catPanel"><span class="cat-n">01</span><span class="cat-name">Book Ghostwriting</span><span class="cat-go" aria-hidden="true"></span></button></li>
@@ -168,9 +174,10 @@
             <h3 id="catTitle"></h3>
             <p class="cat-desc" id="catDesc"></p>
             <dl class="cat-facts" id="catFacts"></dl>
+            <div class="cat-ctas"><a class="btn btn--gold cat-start" href="contact.html">Start this book</a>
             <a class="cat-link" id="catLink" href="#">Read more about this service
               <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h15M13.2 5.7 19.5 12l-6.3 6.3"/></svg>
-            </a>
+            </a></div>
           </div>
         </div>
       </aside>

@@ -346,3 +346,30 @@
     col.addEventListener('pointerleave', function () { art.style.setProperty('--mx', 0); art.style.setProperty('--my', 0); });
   }
 })();
+
+/* ---------- Bookshelf of twelve ---------- */
+(function(){
+  var row=document.getElementById('shelfRow'); if(!row) return;
+  var items=[].slice.call(document.querySelectorAll('.cat-item')); if(!items.length) return;
+  var C=['#7d1d2b','#2b3a4f','#1f3a33','#4a2f5c','#a3742a','#14110f','#6b2f22','#24485a','#3a3d22','#8e1f2f','#2d2a4a','#5b3a1e'];
+  var H=[98,92,100,96,90,99,100,97,92,96,90,95], W=[64,60,66,62,64,58,66,64,62,60,58,60];
+  var spines=items.map(function(b,i){
+    var name=b.querySelector('.cat-name').textContent;
+    var s=document.createElement('button'); s.type='button'; s.className='spine';
+    s.style.setProperty('--c',C[i]); s.style.setProperty('--h',H[i]+'%'); s.style.setProperty('--w',W[i]+'px'); s.style.setProperty('--d',(i*0.06)+'s');
+    s.setAttribute('aria-label',name);
+    s.innerHTML='<span class="sp-band" aria-hidden="true"></span><span class="sp-t">'+name+'</span><span class="sp-n">'+('0'+(i+1)).slice(-2)+'</span><span class="sp-k" aria-hidden="true">K</span>';
+    function pick(){ items[i].dispatchEvent(new Event('focus')); }
+    s.addEventListener('mouseenter',function(){ pick(); });
+    s.addEventListener('focus',pick);
+    s.addEventListener('click',function(){ if(s.classList.contains('on')){ location.href=document.getElementById('catLink').getAttribute('href'); } else pick(); });
+    s.addEventListener('keydown',function(e){var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0; if(k){e.preventDefault(); spines[(i+k+12)%12].focus();}});
+    row.appendChild(s); return s;
+  });
+  var cv=document.getElementById('catCover');
+  function sync(){ items.forEach(function(b,i){ var on=b.classList.contains('on'); spines[i].classList.toggle('on',on); if(on&&cv&&matchMedia('(min-width:981px)').matches) cv.style.background='linear-gradient(90deg,rgba(0,0,0,.3),rgba(255,255,255,.08) 12%,transparent 30%),'+C[i]; }); }
+  new MutationObserver(sync).observe(document.getElementById('catList'),{attributes:true,subtree:true,attributeFilter:['class']});
+  sync();
+  var sh=document.getElementById('shelf');
+  if('IntersectionObserver' in window){ new IntersectionObserver(function(e,o){ if(e[0].isIntersecting){ sh.classList.add('lit'); o.disconnect(); } },{threshold:.3}).observe(sh); } else sh.classList.add('lit');
+})();
