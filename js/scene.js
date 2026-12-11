@@ -39,15 +39,15 @@
 
   /* ---------------- shaders ---------------- */
   var VS =
-    'attribute vec3 aPos; attribute vec3 aNorm; attribute vec3 aCol;' +
+    'attribute vec3 aPos; attribute vec3 aNorm; attribute vec3 aCol; attribute vec4 aLoc;' +
     'uniform mat4 uProj, uView;' +
-    'varying vec3 vN, vW, vC;' +
-    'void main(){ vN = aNorm; vW = aPos; vC = aCol;' +
+    'varying vec3 vN, vW, vC; varying vec4 vL;' +
+    'void main(){ vN = aNorm; vW = aPos; vC = aCol; vL = aLoc;' +
     '  gl_Position = uProj * uView * vec4(aPos,1.0); }';
 
   var FS =
     'precision mediump float;' +
-    'varying vec3 vN, vW, vC;' +
+    'varying vec3 vN, vW, vC; varying vec4 vL; uniform vec3 uRim, uKeyCol, uFogCol;' +
     'uniform vec3 uKeyDir, uClaret, uBrass, uEye;' +
     'uniform float uClaretI, uBrassI, uFogN, uFogF;' +
     'void main(){' +
@@ -55,7 +55,7 @@
     '  vec3 V = normalize(uEye - vW);' +
     /* key light, warm */
     '  float kd = max(dot(N, normalize(uKeyDir)), 0.0);' +
-    '  vec3 col = vC * (0.40 + 0.92 * kd);' +
+    '  vec3 base = vC;' +'  if (vL.w > 0.5 && abs(vL.y) > 0.45) {' +'    float inX = step(-0.38, vL.x) * step(vL.x, 0.38) * step(-0.42, vL.z) * step(vL.z, 0.40);' +'    float ln = step(0.62, fract((vL.z + 0.5) * 30.0));' +'    float rag = step(vL.x, 0.38 - 0.28 * fract(sin(floor((vL.z + 0.5) * 30.0) * 91.7) * 43758.5));' +'    base *= 1.0 - inX * ln * rag * 0.34;' +'  }' +'  vec3 col = base * (0.30 + 0.80 * kd * uKeyCol);' +
     /* specular sheen so the cover reads as cloth-over-board */
     '  vec3 H = normalize(normalize(uKeyDir) + V);' +
     '  col += vec3(1.0,0.96,0.90) * pow(max(dot(N,H),0.0), 26.0) * 0.20;' +
@@ -66,11 +66,11 @@
     '  vec3 Lb = normalize(vec3(6.0,-3.5,3.0) - vW);' +
     '  col += uBrass * max(dot(N,Lb),0.0) * uBrassI;' +
     /* rim */
-    '  col += uClaret * pow(1.0 - max(dot(N,V),0.0), 3.0) * 0.55;' +
+    '  col += uRim * pow(1.0 - max(dot(N,V),0.0), 2.4) * 0.95;' +
     /* depth fade into the dark */
     '  float d = length(uEye - vW);' +
     '  float fog = clamp((d - uFogN) / (uFogF - uFogN), 0.0, 1.0);' +
-    '  col = mix(col, vec3(0.055,0.040,0.034), fog);' +
+    '  col = mix(col, uFogCol, fog);' +
     '  gl_FragColor = vec4(col, 1.0);' +
     '}';
 
@@ -87,7 +87,8 @@
 
   var aPos = gl.getAttribLocation(prog, 'aPos'),
       aNorm = gl.getAttribLocation(prog, 'aNorm'),
-      aCol = gl.getAttribLocation(prog, 'aCol');
+      aCol = gl.getAttribLocation(prog, 'aCol'), aLoc = gl.getAttribLocation(prog, 'aLoc');
+  var uRim = gl.getUniformLocation(prog, 'uRim'), uKeyCol = gl.getUniformLocation(prog, 'uKeyCol'), uFogCol = gl.getUniformLocation(prog, 'uFogCol');
   var uProj = gl.getUniformLocation(prog, 'uProj'),
       uView = gl.getUniformLocation(prog, 'uView'),
       uKeyDir = gl.getUniformLocation(prog, 'uKeyDir'),
@@ -124,7 +125,7 @@
     return { s: [sx, sy, sz], col: col, pos: [0,0,0], rot: [0,0,0], vis: 1 };
   }
 
-  var PAPER = [0.93, 0.90, 0.85], PAPER_D = [0.82, 0.78, 0.71];
+  var PAPER = [0.97, 0.95, 0.91], PAPER_D = [0.90, 0.86, 0.80];
   var CLARET = [0.56, 0.12, 0.18], CLARET_D = [0.37, 0.08, 0.13], BRASS = [0.74, 0.55, 0.20];
 
   var pages = [];
@@ -132,8 +133,8 @@
     var o = obj(2.5, 0.02, 3.5, i % 4 === 0 ? PAPER_D : PAPER);
     var a = (i / PAGES) * Math.PI * 2;
     o.start = {
-      x: 2.6 + Math.cos(a) * (2.6 + (i % 5) * 0.55),
-      y: Math.sin(a * 1.7) * 2.2 + (i % 7 - 3) * 0.38,
+      x: 3.1 + Math.cos(a) * (1.7 + (i % 5) * 0.38),
+      y: Math.sin(a * 1.7) * 1.7 + (i % 7 - 3) * 0.3,
       z: Math.sin(a) * 2.2 - (i % 4) * 0.5,
       rx: (i % 9 - 4) * 0.2, ry: a * 0.85, rz: (i % 6 - 2.5) * 0.24
     };
@@ -166,6 +167,44 @@
       }
     gl.bufferData(gl.ARRAY_BUFFER, colArr, gl.STATIC_DRAW);
   })();
+
+  var locArr = new Float32Array(V * 4), locBuf = gl.createBuffer();
+  (function () {
+    var k = 0;
+    for (var o = 0; o < objs.length; o++) {
+      var isPage = o < PAGES ? 1 : 0;
+      for (var v = 0; v < BOX.count; v++) {
+        locArr[k++] = BOX.pos[v*3]; locArr[k++] = BOX.pos[v*3+1]; locArr[k++] = BOX.pos[v*3+2]; locArr[k++] = isPage;
+      }
+    }
+    gl.bindBuffer(gl.ARRAY_BUFFER, locBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, locArr, gl.STATIC_DRAW);
+  })();
+
+  /* colour script: violet -> teal -> rose -> gold, one mood per stage */
+  var PAL = [
+    { key:[0.78,0.70,1.00], rim:[0.55,0.40,1.00], fill:[0.42,0.30,0.95], bounce:[0.20,0.55,1.00], fog:[0.05,0.04,0.10], c1:[86,42,160], c2:[20,80,140] },
+    { key:[0.85,1.15,1.10], rim:[0.20,0.95,0.90], fill:[0.10,0.60,0.70], bounce:[0.35,0.40,1.00], fog:[0.02,0.07,0.08], c1:[14,110,120], c2:[40,50,150] },
+    { key:[1.00,0.78,0.82], rim:[1.00,0.32,0.48], fill:[0.85,0.15,0.30], bounce:[0.55,0.25,0.85], fog:[0.09,0.03,0.05], c1:[160,30,70], c2:[90,30,140] },
+    { key:[1.25,1.05,0.85], rim:[1.00,0.72,0.30], fill:[1.00,0.35,0.40], bounce:[0.95,0.75,0.30], fog:[0.08,0.05,0.03], c1:[170,110,25], c2:[140,35,50] }
+  ];
+  function palAt(p, k) {
+    var f = p * 3, i = Math.min(2, Math.floor(f)), u = f - i; u = u * u * (3 - 2 * u);
+    var a = PAL[i][k], b = PAL[i + 1][k];
+    return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u];
+  }
+
+  var dust = document.createElement('div'); dust.className = 'stage-dust';
+  for (var di = 0; di < 34; di++) {
+    var m = document.createElement('i');
+    m.style.left = (Math.random() * 100) + '%'; m.style.top = (Math.random() * 100) + '%';
+    m.style.setProperty('--s', (2 + Math.random() * 5).toFixed(1) + 'px');
+    m.style.animationDuration = (9 + Math.random() * 14).toFixed(1) + 's';
+    m.style.animationDelay = (-Math.random() * 20).toFixed(1) + 's';
+    dust.appendChild(m);
+  }
+  host.appendChild(dust);
+  var lastC = '';
 
   gl.enable(gl.DEPTH_TEST);
 
@@ -275,7 +314,8 @@
     /* the whole book rises and turns to face the reader */
     /* pages lie in the XZ plane, so standing the book up is a rotation of
        about -85 degrees on X. It starts tilted and ends facing the reader. */
-    var bx = 2.45 - stand * 0.5;
+    var side = 0.5 - 0.5 * Math.cos(p * Math.PI * 3);
+    var bx = 2.7 - side * 5.0;
     var by = -0.35 + stand * 0.25 + Math.sin(t * 0.22) * 0.06;
     var rx = -0.5 - stand * 1.0 + Math.sin(t * 0.18) * 0.02;
     var ry = 0.52 - gather * 0.22 + stand * 0.2 + Math.sin(t * 0.13) * 0.035;
@@ -312,19 +352,26 @@
     gl.enableVertexAttribArray(aNorm); gl.vertexAttribPointer(aNorm, 3, gl.FLOAT, false, 0, 0);
     gl.bindBuffer(gl.ARRAY_BUFFER, colBuf);
     gl.enableVertexAttribArray(aCol); gl.vertexAttribPointer(aCol, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, locBuf);
+    gl.enableVertexAttribArray(aLoc); gl.vertexAttribPointer(aLoc, 4, gl.FLOAT, false, 0, 0);
 
     var ez = 13.2 - p * 2.6, ey = 0.55 + p * 0.3;
     persp(proj, 34 * Math.PI / 180, W / H, 0.1, 120);
-    lookAt(view, [0, ey, ez], [1.7, by * 0.6, 0], [0, 1, 0]);
+    var ex = 0.2 + Math.sin(p * Math.PI * 1.5) * 1.6 + Math.sin(t * 0.1) * 0.25;
+    lookAt(view, [ex, ey, ez], [0.3, by * 0.6, 0], [0, 1, 0]);
 
     gl.uniformMatrix4fv(uProj, false, proj);
     gl.uniformMatrix4fv(uView, false, view);
     gl.uniform3f(uKeyDir, 0.5, 0.78, 0.62);
-    gl.uniform3f(uClaret, 0.56, 0.12, 0.18);
-    gl.uniform3f(uBrass, 0.60, 0.42, 0.14);
-    gl.uniform3f(uEye, 0, ey, ez);
-    gl.uniform1f(uClaretI, 0.30 + bind * 0.22 + Math.sin(t * 0.6) * 0.04);
-    gl.uniform1f(uBrassI, 0.16 + stand * 0.20);
+    var kc = palAt(p,'key'), rc = palAt(p,'rim'), fc = palAt(p,'fill'), bc = palAt(p,'bounce'), oc = palAt(p,'fog');
+    gl.uniform3fv(uKeyCol, kc); gl.uniform3fv(uRim, rc); gl.uniform3fv(uFogCol, oc);
+    gl.uniform3fv(uClaret, fc); gl.uniform3fv(uBrass, bc);
+    var c1 = palAt(p,'c1'), c2 = palAt(p,'c2');
+    var cs = c1.map(Math.round).join(',') + '|' + c2.map(Math.round).join(',');
+    if (cs !== lastC) { lastC = cs; var sp = cs.split('|'); host.style.setProperty('--c1', sp[0]); host.style.setProperty('--c2', sp[1]); }
+    gl.uniform3f(uEye, ex, ey, ez);
+    gl.uniform1f(uClaretI, 0.42 + bind * 0.18 + Math.sin(t * 0.6) * 0.05);
+    gl.uniform1f(uBrassI, 0.30 + stand * 0.20);
     gl.uniform1f(uFogN, 12.0);
     gl.uniform1f(uFogF, 30.0);
 

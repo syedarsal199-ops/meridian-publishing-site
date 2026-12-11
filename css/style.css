@@ -3540,3 +3540,26 @@ input[type="range"]#wc { width: 100%; accent-color: var(--gold); height: 26px; c
 @media (prefers-reduced-motion:reduce){.spine{opacity:1;translate:0;transition:none}.kshelf.lit .spine{animation:none}}
 
 .spine{max-width:calc((100% - 70px)/12)}
+
+/* ===== Stage: colour script + light motes ===== */
+#stage{--c1:86,42,160;--c2:20,80,140;
+  background:
+    radial-gradient(44% 56% at 72% 42%, rgba(var(--c1),.55), transparent 70%),
+    radial-gradient(38% 46% at 92% 92%, rgba(var(--c2),.50), transparent 72%),
+    radial-gradient(30% 40% at 8% 10%, rgba(var(--c2),.28), transparent 70%);
+  transition:background .2s linear}
+#stage canvas{position:relative;z-index:1}
+.stage-dust{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
+.stage-dust i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;
+  background:rgba(255,240,215,.9);box-shadow:0 0 10px 2px rgba(var(--c1),.9);opacity:0;
+  animation:mote linear infinite}
+@keyframes mote{0%{opacity:0;transform:translate(0,30px)}20%{opacity:.8}80%{opacity:.6}100%{opacity:0;transform:translate(40px,-160px)}}
+.stage-copy h2 em{background:linear-gradient(90deg,#f2c46d,#ff8fa3,#b79cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (prefers-reduced-motion:reduce){.stage-dust{display:none}}
+/* softer per-panel scrims with feathered top/bottom, no hard bands */
+.stage-wrap .stage-rail::before{display:none}
+.stage-panel:not(.stage-panel--right)::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(10,7,12,.82) 0%,rgba(10,7,12,.55) 30%,rgba(10,7,12,0) 55%)}
+.stage-panel::before{-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
+.stage-panel--right::before{background:linear-gradient(270deg,rgba(10,7,12,.82) 0%,rgba(10,7,12,.55) 30%,rgba(10,7,12,0) 55%)}
+.stage-wrap{background:#0c090d}
