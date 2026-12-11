@@ -59,7 +59,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
-  overflow-x: hidden;
+  overflow-x: clip;
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
@@ -73,7 +73,7 @@ body {
   background: var(--paper);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 img, svg, video { display: block; max-width: 100%; }
@@ -2767,3 +2767,89 @@ input[type="range"]#wc { width: 100%; accent-color: var(--gold); height: 26px; c
 .colophon-band { padding-top: clamp(44px, 5vw, 70px); }
 .catalogue-band { padding-bottom: clamp(44px, 5vw, 76px); }
 .diff-band { padding-top: clamp(56px, 6.5vw, 96px); }
+
+/* ==========================================================================
+   The stage — WebGL layer that runs behind the opening sections
+   ========================================================================== */
+.stage-wrap {
+  position: relative;
+  background: linear-gradient(176deg, #16110e 0%, #0e0a09 46%, #140f0c 100%);
+  color: var(--on-ink);
+  isolation: isolate;
+}
+#stage {
+  position: sticky; top: 0;
+  height: 100vh; width: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+#stage canvas { display: block; width: 100% !important; height: 100% !important; }
+
+/* the ambient wash and grain sit under the canvas */
+.stage-wrap::before {
+  content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(42% 38% at 22% 14%, rgba(142,31,47,0.34), transparent 66%),
+    radial-gradient(40% 40% at 84% 78%, rgba(154,107,30,0.24), transparent 70%);
+}
+.stage-wrap::after {
+  content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  opacity: 0.2; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.86' numOctaves='3'/%3E%3C/filter%3E%3Crect width='170' height='170' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+/* content rides above the canvas, each panel pinned to one scroll stage */
+.stage-rail { position: relative; z-index: 2; margin-top: -100vh; }
+.stage-panel {
+  min-height: 100vh;
+  display: grid; align-items: center;
+  padding-block: clamp(70px, 10vh, 130px);
+}
+.stage-panel .wrap { width: 100%; }
+.stage-copy { max-width: 34rem; }
+.stage-panel--right .stage-copy { margin-left: auto; text-align: right; }
+.stage-panel--right .stage-copy .eyebrow::before { display: none; }
+
+.stage-step {
+  font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.22em;
+  text-transform: uppercase; color: var(--gold-bright); margin-bottom: 18px;
+}
+.stage-copy h2 {
+  font-family: var(--display); font-weight: 500; color: #f8f3ec;
+  font-size: clamp(2rem, 4.6vw, 3.5rem); line-height: 1.04; letter-spacing: -0.025em;
+  font-variation-settings: 'SOFT' 0, 'WONK' 1, 'opsz' 120;
+}
+.stage-copy h2 em {
+  font-style: italic;
+  background: linear-gradient(176deg, #f3dba4 6%, #c79a42 44%, #8c651d 76%, #e6c478 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+.stage-copy p {
+  margin-top: 20px; font-size: 1.02rem; line-height: 1.72; color: #cdc4b8;
+}
+.stage-copy .btn { margin-top: 30px; }
+
+/* poster frame: phones and reduced motion get a still, not a blank box */
+.stage--static { height: 0; overflow: hidden; }
+.stage--static + .stage-rail { margin-top: 0; }
+.stage--static ~ .stage-rail .stage-panel { min-height: auto; padding-block: clamp(54px, 9vw, 80px); }
+
+@media (max-width: 760px) {
+  .stage-panel--right .stage-copy { margin-left: 0; text-align: left; }
+}
+
+/* a scrim so the copy always wins against whatever the stage is doing */
+.stage-wrap .stage-rail::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, rgba(14,10,9,0.94) 0%, rgba(14,10,9,0.86) 26%,
+              rgba(14,10,9,0.42) 48%, rgba(14,10,9,0) 68%);
+}
+.stage-panel--right { }
+.stage-panel--right::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(270deg, rgba(14,10,9,0.92) 0%, rgba(14,10,9,0.8) 24%,
+              rgba(14,10,9,0.38) 46%, rgba(14,10,9,0) 66%);
+}
+.stage-panel { position: relative; }
+#stage { height: 100vh; min-height: 560px; }
