@@ -111,3 +111,87 @@
     msg.value = 'I am working on a ' + g + (q.get('title') ? ' with the working title “' + q.get('title') + '”' : '') + '. ';
   }
 })();
+
+/* ---------------- The four: page-turn book ---------------- */
+(function () {
+  var band = document.querySelector('.diff-band'), book = document.getElementById('flipBook');
+  if (!band || !book) return;
+  if (innerWidth < 900) return;                 /* phones read the cards */
+  band.classList.add('flip-on');
+
+  var leaves = Array.prototype.slice.call(book.querySelectorAll('.leaf'));
+  var prev = document.getElementById('flipPrev'), next = document.getElementById('flipNext'),
+      count = document.getElementById('flipCount');
+  var N = leaves.length, at = 0, busy = false;
+
+  function stack() {
+    leaves.forEach(function (l, i) {
+      /* unturned: first leaf on top. turned: last turned on top. */
+      l.style.zIndex = i < at ? 10 + i : 50 - i;
+    });
+    prev.disabled = at === 0; next.disabled = at === N;
+    count.textContent = 'Spread ' + (at + 1) + ' of ' + (N + 1);
+  }
+  function go(dir) {
+    if (busy) return;
+    var target = at + dir; if (target < 0 || target > N) return;
+    var leaf = dir > 0 ? leaves[at] : leaves[at - 1];
+    busy = true; leaf.classList.add('moving');
+    leaf.style.zIndex = 80;                      /* the moving page is always on top */
+    leaf.classList.toggle('turned', dir > 0);
+    at = target;
+    setTimeout(function () { leaf.classList.remove('moving'); stack(); busy = false; }, 1150);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { leaf.classList.remove('moving'); stack(); busy = false; }
+  }
+  leaves.forEach(function (l, i) {
+    l.addEventListener('click', function () { go(l.classList.contains('turned') ? -1 : 1); });
+  });
+  next.addEventListener('click', function () { go(1); });
+  prev.addEventListener('click', function () { go(-1); });
+  band.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { go(1); e.preventDefault(); }
+    if (e.key === 'ArrowLeft')  { go(-1); e.preventDefault(); }
+  });
+  /* swipe on trackpads and touch screens */
+  var sx = null;
+  book.addEventListener('pointerdown', function (e) { sx = e.clientX; });
+  book.addEventListener('pointerup', function (e) {
+    if (sx === null) return; var dx = e.clientX - sx; sx = null;
+    if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+  });
+  stack();
+})();
+
+/* ---------------- Calculator: the book grows with the manuscript ---------------- */
+(function () {
+  var book = document.getElementById('growBook'), wc = document.getElementById('wc');
+  if (!book || !wc) return;
+  var genre = document.getElementById('genre'), spec = document.getElementById('growSpec'),
+      kind = document.getElementById('gbKind');
+  var opts = Array.prototype.slice.call(document.querySelectorAll('.copt input'));
+  var badges = Array.prototype.slice.call(document.querySelectorAll('.gb-badge'));
+  var MAP = [['Memoir','memoir','Memoir'],['Fiction','fiction','Fiction'],['Guide','guide','Guide'],
+             ['Technical','technical','Non-fiction'],['Business','business','Business']];
+
+  function update() {
+    var words = +wc.value;
+    var pages = Math.round(words / 250);                     /* 6x9 trade, ~250 words a page */
+    var spineIn = pages * 0.002252;                          /* KDP white paper caliper */
+    var px = Math.max(7, Math.min(64, pages * 0.12));
+    book.style.setProperty('--t', px.toFixed(1) + 'px');
+    spec.textContent = '≈ ' + pages + ' pages · ' + spineIn.toFixed(2) + '″ spine';
+
+    var label = genre.options[genre.selectedIndex].text, g = MAP[4];
+    for (var i = 0; i < MAP.length; i++) if (label.indexOf(MAP[i][0]) > -1) { g = MAP[i]; break; }
+    book.dataset.genre = g[1]; kind.textContent = g[2];
+
+    var coverOn = opts.some(function (o) { return o.dataset.add === '750' && o.checked; });
+    book.classList.toggle('proof', !coverOn);
+    badges.forEach(function (b) {
+      b.classList.toggle('on', opts.some(function (o) { return o.dataset.add === b.dataset.add && o.checked; }));
+    });
+  }
+  [wc, genre].forEach(function (el) { el.addEventListener('input', update); el.addEventListener('change', update); });
+  opts.forEach(function (o) { o.addEventListener('change', update); });
+  update();
+})();
