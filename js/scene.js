@@ -246,9 +246,9 @@
     target = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
   }
 
-  var W = 0, H = 0, quality = 1.0;
+  var W = 0, H = 0, quality = 1.0, lowPower = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
   function resize() {
-    var dpr = Math.min(devicePixelRatio || 1, 1.6) * quality;
+    var dpr = Math.min(devicePixelRatio || 1, lowPower ? 1.25 : 1.6) * quality;
     W = host.clientWidth; H = host.clientHeight;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     cv.style.width = W + 'px'; cv.style.height = H + 'px';
@@ -273,10 +273,14 @@
     }
   }
 
+  var lastDraw = 0;
   function frame() {
-    if (!running) return;
+    if (!running || document.hidden) { running = false; return; }
     requestAnimationFrame(frame);
     var now = performance.now();
+    var moving = Math.abs(target - prog01) > 0.0008;
+    if (!moving && now - lastDraw < 32) return;   /* idle drift needs only ~30fps */
+    lastDraw = now;
     watch(now);
     var t = (now - t0) / 1000;
 
@@ -390,6 +394,9 @@
   } else { running = true; frame(); }
 
   addEventListener('scroll', measure, { passive: true });
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && !running && host.getBoundingClientRect().bottom > 0 && host.getBoundingClientRect().top < innerHeight) { running = true; frame(); }
+  });
   addEventListener('resize', function () { resize(); measure(); });
 
   resize(); measure();

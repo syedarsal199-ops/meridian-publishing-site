@@ -781,3 +781,11 @@
 
   render('memoir');
 })();
+/* Back to top: appears after the first screen */
+(function(){
+  var b=document.querySelector('.to-top'); if(!b) return; var on=false, tick=false;
+  function chk(){ tick=false; var s=scrollY>innerHeight*1.2; if(s!==on){on=s;b.classList.toggle('show',s);} }
+  addEventListener('scroll',function(){ if(!tick){tick=true;requestAnimationFrame(chk);} },{passive:true});
+  b.addEventListener('click',function(){ scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); });
+  chk();
+})();

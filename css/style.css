@@ -1163,7 +1163,7 @@ section { position: relative; }
    Scroll animations
    ========================================================================== */
 
-[data-anim] { will-change: transform, opacity; }
+[data-anim]:not(.seen) { will-change: transform, opacity; }
 
 /* fade + rise */
 [data-anim="up"] {
@@ -3542,12 +3542,12 @@ input[type="range"]#wc { width: 100%; accent-color: var(--gold); height: 26px; c
 .spine{max-width:calc((100% - 70px)/12)}
 
 /* ===== Stage: colour script + light motes ===== */
-#stage{--c1:86,42,160;--c2:20,80,140;
+#stage{--c1:86,42,160;--c2:20,80,140;contain:layout paint;
   background:
     radial-gradient(44% 56% at 72% 42%, rgba(var(--c1),.55), transparent 70%),
     radial-gradient(38% 46% at 92% 92%, rgba(var(--c2),.50), transparent 72%),
     radial-gradient(30% 40% at 8% 10%, rgba(var(--c2),.28), transparent 70%);
-  transition:background .2s linear}
+}
 #stage canvas{position:relative;z-index:1}
 .stage-dust{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
 .stage-dust i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;
@@ -3563,3 +3563,16 @@ input[type="range"]#wc { width: 100%; accent-color: var(--gold); height: 26px; c
 .stage-panel::before{-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
 .stage-panel--right::before{background:linear-gradient(270deg,rgba(10,7,12,.82) 0%,rgba(10,7,12,.55) 30%,rgba(10,7,12,0) 55%)}
 .stage-wrap{background:#0c090d}
+
+/* ===== Performance + usability ===== */
+.skip-link{position:absolute;left:12px;top:-60px;z-index:10000;padding:12px 18px;background:#8e1f2f;color:#fff;border-radius:6px;font-weight:600;text-decoration:none;transition:top .2s}
+.skip-link:focus{top:12px}
+[id]{scroll-margin-top:96px}
+.pact,.letter-band,.site-foot{content-visibility:auto;contain-intrinsic-size:auto 900px}
+.to-top{position:fixed;right:20px;bottom:20px;z-index:900;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;
+  background:#8e1f2f;color:#fff;box-shadow:0 10px 24px -8px rgba(60,10,20,.6);display:grid;place-items:center;
+  opacity:0;visibility:hidden;translate:0 12px;transition:opacity .3s,translate .3s,visibility .3s}
+.to-top.show{opacity:1;visibility:visible;translate:0 0}
+.to-top:hover{background:#a3283a}
+.to-top:focus-visible{outline:3px solid #d9596a;outline-offset:3px}
+@media (hover:none){.spine:hover{filter:none}}
