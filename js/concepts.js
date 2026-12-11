@@ -210,3 +210,69 @@
     setTimeout(function () { ed.classList.add('seen'); }, 80);
   });
 })();
+
+/* ---------------- The rotunda: scroll turns the shelf ---------------- */
+(function () {
+  var band = document.getElementById('covers'), ring = document.getElementById('ring');
+  if (!band || !ring) return;
+  var books = Array.prototype.slice.call(ring.querySelectorAll('.rb'));
+  var N = books.length, STEP = 360 / N;
+  var cap = band.querySelector('.ring-cap'), nEl = document.getElementById('rcN'),
+      tEl = document.getElementById('rcT'), gEl = document.getElementById('rcG'),
+      bar = document.getElementById('ringBar');
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var a = 0, target = 0, active = -1, running = false;
+
+  function progress() {
+    var r = band.getBoundingClientRect(), span = r.height - innerHeight;
+    return span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
+  }
+  function measure() { target = -progress() * (N - 1) * STEP; kick(); }
+  function wrap(d) { d = ((d % 360) + 540) % 360 - 180; return d; }
+
+  function paint() {
+    ring.style.setProperty('--a', a.toFixed(2) + 'deg');
+    for (var i = 0; i < N; i++) {
+      var rel = wrap(i * STEP + a);                       /* 0 = facing the reader */
+      var f = Math.cos(rel * Math.PI / 180);
+      var lit = f > 0 ? 0.16 + 0.84 * Math.pow(f, 2.2) : 0.14;
+      books[i].style.setProperty('--lit', lit.toFixed(3));
+      books[i].style.setProperty('--sat', (0.45 + 0.55 * Math.max(0, f)).toFixed(3));
+    }
+    var idx = ((Math.round(-a / STEP) % N) + N) % N;
+    if (idx !== active) {
+      active = idx;
+      var b = books[idx];
+      nEl.textContent = ('0' + (idx + 1)).slice(-2);
+      tEl.textContent = b.dataset.t;
+      gEl.textContent = b.dataset.g + ' · cover concept';
+      cap.classList.remove('swap'); void cap.offsetWidth; cap.classList.add('swap');
+    }
+    bar.style.width = (-a / ((N - 1) * STEP) * 100).toFixed(1) + '%';
+  }
+
+  function frame() {
+    var d = target - a;
+    a += reduced ? d : d * 0.09;
+    paint();
+    if (Math.abs(d) > 0.02) requestAnimationFrame(frame); else { a = target; paint(); running = false; }
+  }
+  function kick() { if (!running) { running = true; requestAnimationFrame(frame); } }
+
+  /* move the page so a given book comes to the front */
+  function goTo(i) {
+    i = Math.max(0, Math.min(N - 1, i));
+    var r = band.getBoundingClientRect(), span = r.height - innerHeight;
+    scrollTo({ top: scrollY + r.top + span * (i / (N - 1)) + 1, behavior: reduced ? 'auto' : 'smooth' });
+  }
+  document.getElementById('rcPrev').addEventListener('click', function () { goTo(active - 1); });
+  document.getElementById('rcNext').addEventListener('click', function () { goTo(active + 1); });
+  books.forEach(function (b, i) { b.addEventListener('click', function () { goTo(i); }); });
+
+  addEventListener('scroll', function () {
+    measure();
+    if (progress() > 0.02) band.classList.add('moved');
+  }, { passive: true });
+  addEventListener('resize', measure);
+  measure(); a = target; paint();
+})();
