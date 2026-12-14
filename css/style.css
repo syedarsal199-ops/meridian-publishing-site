@@ -3720,3 +3720,43 @@ input[type="range"]#wc { width: 100%; accent-color: var(--gold); height: 26px; c
   .ring-head{position:relative;z-index:4;padding:14px 16px;margin:-14px -16px;border-radius:14px;background:radial-gradient(120% 120% at 0 0,rgba(13,10,9,.92),rgba(13,10,9,.55) 70%,transparent)}
   .logo-text small{font-size:9px}
 }
+
+/* ===== Services mega menu: four stages of a book, colour-coded ===== */
+.site-head .has-drop{position:static}
+.nav-list > li > a{padding:8px 12px;border-radius:999px;transition:background .25s,color .25s}
+.nav-list > li > a:hover,.has-drop:hover > a{background:rgba(142,31,47,.08);color:#8e1f2f}
+.nav-list > li > a::after{left:12px;width:calc(100% - 24px)}
+.drop{top:100%;left:50%;width:min(1120px,94vw);padding:0;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0;
+  background:#140f12;border:1px solid rgba(255,255,255,.08);border-radius:18px;overflow:hidden;
+  box-shadow:0 40px 80px -30px rgba(20,8,12,.65),0 0 0 1px rgba(0,0,0,.2);
+  transform:translateX(-50%) translateY(10px) scale(.985);transform-origin:50% 0}
+.has-drop:hover .drop,.has-drop:focus-within .drop{transform:translateX(-50%) translateY(0) scale(1)}
+.drop::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(60% 80% at 0% 0%,rgba(143,107,255,.16),transparent 60%),radial-gradient(50% 70% at 60% 100%,rgba(255,79,122,.12),transparent 60%)}
+.dgrid{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:26px 22px 24px}
+.dcol{--c:#b79cff;display:flex;flex-direction:column;gap:2px;padding:0 4px}
+.dcol--p{--c:#5fe0d8}.dcol--u{--c:#ff7a93}.dcol--g{--c:#f2c46d}
+.dstage{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:0 10px 12px;border-bottom:1px solid rgba(255,255,255,.09);
+  font-size:.7rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--c)}
+.dstage i{font-style:normal;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;letter-spacing:0;font-size:.66rem;color:#140f12;background:var(--c)}
+.drop a{position:relative;display:flex;align-items:center;gap:12px;padding:11px 10px;border-radius:12px;color:#f6eee4;font-size:.9rem;font-weight:600;line-height:1.25;
+  transition:background .25s,transform .25s cubic-bezier(.2,.8,.2,1)}
+.dsp{flex:none;width:5px;height:34px;border-radius:2px;background:linear-gradient(180deg,var(--c),color-mix(in srgb,var(--c) 45%,#000));
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.35);transition:width .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.dt{display:block;min-width:0}
+.dt em{display:block;margin-top:3px;font-style:normal;font-weight:400;font-size:.76rem;color:#a99d93;transition:color .25s}
+.dar{flex:none;width:16px;height:16px;margin-left:auto;color:var(--c);opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .25s}
+.drop a:hover,.drop a:focus-visible{background:color-mix(in srgb,var(--c) 14%,transparent);transform:translateX(3px);outline:none}
+.drop a:hover .dsp,.drop a:focus-visible .dsp{width:9px;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 0 18px color-mix(in srgb,var(--c) 70%,transparent)}
+.drop a:hover .dt em{color:#e6dbd0}
+.drop a:hover .dar,.drop a:focus-visible .dar{opacity:1;transform:none}
+.dfeat{position:relative;display:flex;flex-direction:column;gap:18px;padding:28px 26px;background:linear-gradient(160deg,#8e1f2f,#4a0e19);color:#fff}
+.dfeat img{width:96px;height:auto;border-radius:3px 6px 6px 3px;transform:rotate(-5deg);box-shadow:0 18px 30px -10px rgba(0,0,0,.7)}
+.dfeat-k{margin:0;font-size:.7rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#f3dba4}
+.dfeat-t{margin:8px 0 18px;font-family:var(--display);font-size:1.35rem;line-height:1.15;color:#fff}
+.drop .dfeat-cta{display:inline-flex;justify-content:center;padding:12px 16px;border-radius:10px;background:#f2c46d;color:#2a1606;font-weight:700;font-size:.88rem}
+.drop .dfeat-cta:hover{background:#ffd88a;transform:translateY(-1px)}
+.drop .dfeat-2{display:block;padding:10px 0 0;color:#f3dba4;font-size:.82rem;font-weight:500;background:none}
+.drop .dfeat-2:hover{background:none;color:#fff;transform:none}
+@media (max-width:1180px){.drop{grid-template-columns:minmax(0,1fr)}.dfeat{flex-direction:row;align-items:center;padding:18px 26px}.dfeat img{width:56px}.dfeat-t{margin:4px 0 10px;font-size:1.1rem}.dfeat > div{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}.dfeat-k,.dfeat-t{width:100%}}
+.drop a .dt{font-size:.93rem;font-weight:600;color:#f6eee4;margin:0;line-height:1.25}.drop a:hover .dt{color:#fff}
