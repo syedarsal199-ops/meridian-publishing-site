@@ -3651,3 +3651,28 @@ input[type="range"]#wc { width: 100%; accent-color: var(--gold); height: 26px; c
 
 .sp-covers .cv{width:56px;height:84px;object-fit:cover;display:block}
 .sp-covers{gap:12px}
+
+/* ===== A book is born: scroll-driven Three.js film ===== */
+.film{position:relative;height:700vh;background:#0b0810;color:#fbf4ea;isolation:isolate}
+.film-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.film-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.film-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,#0b0810 100%)}
+.film-caps{position:absolute;inset:0;pointer-events:none}
+.film-cap{position:absolute;left:max(6vw,20px);bottom:max(12vh,96px);max-width:32rem;opacity:0;transform:translateY(24px)}
+.film-cap.on{pointer-events:auto}
+.film:not(.film--live) .film-cap[data-a="0"]{opacity:1;transform:none}
+.film-n{margin:0;font:600 .75rem/1 var(--sans,inherit);letter-spacing:.24em;text-transform:uppercase;color:#f2c46d}
+.film-cap h2{margin:12px 0;font-family:var(--display,Georgia,serif);font-weight:500;font-size:clamp(2.2rem,5vw,4.3rem);line-height:1.02;letter-spacing:-.025em;color:#fbf4ea;text-shadow:0 4px 30px #000}
+.film-cap p:not(.film-n){margin:0;color:#d8ccbf;font-size:1.05rem;line-height:1.6;text-shadow:0 2px 12px #000}
+.film-cap .btn{margin-top:22px}
+.film-bar{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#cbbfb3}
+.film-track{width:min(300px,40vw);height:2px;background:#ffffff26;border-radius:2px;overflow:hidden}
+.film-track i{display:block;height:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#b79cff,#5fe0d8,#ff7a93,#f2c46d)}
+.film-hint{position:absolute;left:50%;top:56%;transform:translateX(-50%);margin:0;font-size:.9rem;color:#cbbfb3;transition:opacity .5s}
+/* phones, reduced motion, no WebGL: the five acts as a readable list */
+.film--static{height:auto;padding-block:clamp(56px,9vw,96px)}
+.film--static .film-pin{position:static;height:auto;overflow:visible}
+.film--static .film-canvas,.film--static .film-vig,.film--static .film-hint,.film--static .film-bar{display:none}
+.film--static .film-caps{position:static;display:grid;gap:44px;padding-inline:max(5vw,16px)}
+.film--static .film-cap{position:static;opacity:1;transform:none;max-width:40rem;pointer-events:auto;border-left:2px solid #8e1f2f;padding-left:20px}
+.film--static .film-cap h2{font-size:clamp(1.9rem,7vw,2.6rem)}
