@@ -36,7 +36,7 @@ const R = new T.WebGLRenderer({ canvas: cv, antialias: true });
 R.setPixelRatio(Math.min(devicePixelRatio || 1, 1.6));
 R.outputEncoding = T.sRGBEncoding;
 R.toneMapping = T.ACESFilmicToneMapping;
-R.toneMappingExposure = 1.1;
+R.toneMappingExposure = 0.92;
 R.shadowMap.enabled = true;
 R.shadowMap.type = T.PCFSoftShadowMap;
 
@@ -162,7 +162,7 @@ let comp = null, bloom = null;
 if (T.EffectComposer && T.UnrealBloomPass) {
   comp = new T.EffectComposer(R);
   comp.addPass(new T.RenderPass(S, C));
-  bloom = new T.UnrealBloomPass(new T.Vector2(1, 1), 0.7, 0.55, 0.78);
+  bloom = new T.UnrealBloomPass(new T.Vector2(1, 1), 0.45, 0.4, 0.88);
   comp.addPass(bloom);
 }
 
@@ -235,14 +235,14 @@ function frame() {
   /* book appears once pages are stacked */
   const showBook = gather > 0.98;
   book.visible = showBook;
-  block.material[2].emissiveIntensity = write * 1.6 * (1 - bindT);
+  block.material[2].emissiveIntensity = write * 1.0 * (1 - bindT);
   drawInk(write);
   hinge.rotation.z = lerp(Math.PI * 0.94, 0, bindT);
   front.visible = bindT > 0.001; spine.visible = back.visible = bindT > 0.001;
-  coverFace.emissiveIntensity = stand > 0.4 ? (0.35 + Math.max(0, Math.sin((stand - 0.4) * 9)) * 1.4) * cl((stand - 0.4) * 3) : 0;
+  coverFace.emissiveIntensity = stand > 0.4 ? (0.25 + Math.max(0, Math.sin((stand - 0.4) * 9)) * 0.35) * cl((stand - 0.4) * 3) : 0;
   book.position.set(0, lerp(0, 1.45, stand), 0);
   book.rotation.set(lerp(0, Math.PI / 2, stand), stand * (Math.sin(t * 0.45) * 0.35), 0);
-  glow.intensity = stand * 3 + write * 1.5;
+  glow.intensity = stand * 0.6 + write * 0.8;
 
   /* dust swirls, rises at the end */
   for (let i = 0; i < DN; i++) {
@@ -250,14 +250,14 @@ function frame() {
     dPos[i * 3] = Math.cos(a) * s[1]; dPos[i * 3 + 1] = s[2] + Math.sin(t * s[3] + s[0]) * 0.4 + stand * 1.2; dPos[i * 3 + 2] = Math.sin(a) * s[1] - 1;
   }
   dGeo.attributes.position.needsUpdate = true;
-  dMat.size = 0.05 + stand * 0.05;
+  dMat.size = 0.05 + stand * 0.01; dMat.opacity = 1 - stand * 0.4;
 
   /* colour grade */
   palAt(PAL, p, tmpA); palAt(PAL2, p, tmpB);
   rimA.color.copy(tmpA); rimB.color.copy(tmpB);
   S.fog.color.copy(tmpA).multiplyScalar(0.07).add(new T.Color('#05030a'));
   S.background.copy(S.fog.color);
-  if (bloom) bloom.strength = 0.55 + write * 0.5 + stand * 0.6;
+  if (bloom) bloom.strength = 0.4 + write * 0.25 + stand * 0.1;
 
   camAt(p);
   C.position.copy(eye); C.position.x += Math.sin(t * 0.2) * 0.15; C.position.y += Math.cos(t * 0.17) * 0.1;
