@@ -3676,3 +3676,33 @@ input[type="range"]#wc { width: 100%; accent-color: var(--gold); height: 26px; c
 .film--static .film-caps{position:static;display:grid;gap:44px;padding-inline:max(5vw,16px)}
 .film--static .film-cap{position:static;opacity:1;transform:none;max-width:40rem;pointer-events:auto;border-left:2px solid #8e1f2f;padding-left:20px}
 .film--static .film-cap h2{font-size:clamp(1.9rem,7vw,2.6rem)}
+
+/* ===== Flipbook realism: cloth hardcover, page block, paper grain, curved gutter, ribbon ===== */
+.diff-band.flip-on .flip{perspective:2200px;padding:26px 30px 40px}
+.flip-book{transform:rotateX(9deg);transform-origin:50% 70%;filter:drop-shadow(0 30px 28px rgba(23,18,15,.32)) drop-shadow(0 60px 60px rgba(23,18,15,.18))}
+/* the cloth boards around the pages */
+.flip-book::before{content:'';position:absolute;inset:-16px -20px -18px;border-radius:10px;transform:translateZ(-2px);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .06' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23c)'/%3E%3C/svg%3E"),
+    linear-gradient(90deg,#5e1220 0%,#7d1a2b 18%,#8e1f2f 45%,#3c0a14 49.4%,#2a060e 50%,#3c0a14 50.6%,#8e1f2f 55%,#7d1a2b 82%,#5e1220 100%);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.12),0 2px 0 #3a0a13}
+/* stacked page edges: the book has thickness */
+.page-l{box-shadow:-1px 1px 0 #e9e0cf,-2px 2px 0 #f8f3ea,-3px 3px 0 #e4dac8,-4px 4px 0 #f6f0e5,-5px 5px 0 #ddd2bf,-6px 6px 0 #f3ecdf,-7px 7px 0 #d8ccb8}
+.page-r-end{box-shadow:1px 1px 0 #e9e0cf,2px 2px 0 #f8f3ea,3px 3px 0 #e4dac8,4px 4px 0 #f6f0e5,5px 5px 0 #ddd2bf,6px 6px 0 #f3ecdf,7px 7px 0 #d8ccb8}
+/* paper grain + the curve of the page into the spine */
+.page-l,.page-r-end,.leaf .face{background-blend-mode:multiply}
+.page-l,.leaf .back{background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .28  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23p)'/%3E%3C/svg%3E"),
+  linear-gradient(90deg,#efe6d6 0%,#fbf6ec 6%,#fdf9f1 60%,#f6eedf 84%,#e2d6c1 93%,#c9b99f 98%,#a8977c 100%)}
+.page-r-end,.leaf .front{background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .28  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23p)'/%3E%3C/svg%3E"),
+  linear-gradient(270deg,#efe6d6 0%,#fbf6ec 6%,#fdf9f1 60%,#f6eedf 84%,#e2d6c1 93%,#c9b99f 98%,#a8977c 100%)}
+.flip-gutter{width:44px;margin-left:-22px;
+  background:linear-gradient(90deg,transparent 0,rgba(60,40,20,.10) 30%,rgba(40,25,12,.38) 48%,rgba(255,255,255,.35) 50.5%,rgba(40,25,12,.25) 53%,rgba(60,40,20,.08) 72%,transparent 100%)}
+/* ribbon bookmark and headband */
+.flip-book .flip-gutter::before{content:'';position:absolute;left:calc(50% + 34px);top:-6px;width:12px;height:calc(100% + 34px);
+  background:linear-gradient(90deg,#6e1424,#a8283c 45%,#7a1828);clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 10px),0 100%);
+  box-shadow:2px 0 4px rgba(0,0,0,.25);transform:rotate(1.5deg);transform-origin:top}
+.flip-book .flip-gutter::after{content:'';position:absolute;left:50%;top:-5px;width:22px;height:6px;margin-left:-11px;border-radius:3px;
+  background:repeating-linear-gradient(90deg,#c79a42 0 3px,#8e1f2f 3px 6px)}
+.page-l,.page-r-end,.leaf .face{border-radius:3px}
