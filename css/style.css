@@ -3706,3 +3706,17 @@ input[type="range"]#wc { width: 100%; accent-color: var(--gold); height: 26px; c
 .flip-book .flip-gutter::after{content:'';position:absolute;left:50%;top:-5px;width:22px;height:6px;margin-left:-11px;border-radius:3px;
   background:repeating-linear-gradient(90deg,#c79a42 0 3px,#8e1f2f 3px 6px)}
 .page-l,.page-r-end,.leaf .face{border-radius:3px}
+
+/* ===== Phone polish: readable small labels, comfortable tap targets ===== */
+@media (max-width:760px){
+  .logo-text small{font-size:9.5px;letter-spacing:.16em}
+  .fb-kind,.edit-tag,.pact-tag,.pact-eyebrow,.tier-tag,.rev-meta,.strip-label,.eb{font-size:11.5px}
+  .crumb a{display:inline-block;padding:10px 4px;margin:-10px -4px}
+  .btn{min-height:46px}
+  input,select,textarea{font-size:16px}
+}
+@media (max-width:600px){
+  .ring{top:52%;--w:112px;--r:220px}
+  .ring-head{position:relative;z-index:4;padding:14px 16px;margin:-14px -16px;border-radius:14px;background:radial-gradient(120% 120% at 0 0,rgba(13,10,9,.92),rgba(13,10,9,.55) 70%,transparent)}
+  .logo-text small{font-size:9px}
+}
