@@ -204,7 +204,7 @@
     dust.appendChild(m);
   }
   host.appendChild(dust);
-  var lastC = '', words = host.querySelectorAll('.stage-words span');
+  var lastC = '', words = host.querySelectorAll('.stage-words span'), groups = host.querySelectorAll('.sp-g'), panels = document.querySelectorAll('.stage-panel');
 
   gl.enable(gl.DEPTH_TEST);
 
@@ -377,6 +377,14 @@
     var c1 = palAt(p,'c1'), c2 = palAt(p,'c2');
     var cs = c1.map(Math.round).join(',') + '|' + c2.map(Math.round).join(',');
     host.style.setProperty('--p', p.toFixed(3));
+    for (var gi = 0; gi < groups.length; gi++) {
+      var pr = panels[gi] ? panels[gi].getBoundingClientRect() : null;
+      var dd = pr ? ((pr.top + pr.height / 2) - innerHeight / 2) / innerHeight : 9;
+      var gd = Math.abs(dd), go = Math.max(0, 1 - gd * 2.2);
+      groups[gi].style.opacity = go.toFixed(3);
+      groups[gi].classList.toggle('on', go > 0.35);
+      groups[gi].style.transform = 'translateY(' + (dd * 120).toFixed(1) + 'px)';
+    }
     for (var wi = 0; wi < words.length; wi++) {
       var d = p * 3 - wi;
       words[wi].style.opacity = Math.max(0, 1 - Math.abs(d) * 1.5).toFixed(3);
