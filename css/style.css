@@ -3586,3 +3586,23 @@ input[type="range"]#wc { width: 100%; accent-color: var(--gold); height: 26px; c
 .forge-book .fb-kind{opacity:.92;text-shadow:0 1px 6px rgba(0,0,0,.5)}
 .forge-book .fb-title,.forge-book .fb-author{text-shadow:0 2px 14px rgba(0,0,0,.55)}
 .forge-book .fb-front{transform:translateZ(1px);padding-left:34px}.fb-art{transform:translateZ(0)}
+
+/* ===== Stage: kinetic words, bind flash, progress HUD ===== */
+#stage{--p:0;--flash:0}
+.stage-words{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.stage-words span{position:absolute;left:50%;top:50%;font-family:var(--display);font-weight:600;font-style:italic;
+  font-size:clamp(9rem,22vw,22rem);line-height:1;letter-spacing:-.04em;white-space:nowrap;color:transparent;
+  -webkit-text-stroke:1.5px rgba(var(--c1),.55);
+  translate:-50% -50%;opacity:0;will-change:transform,opacity}
+.stage-words span:nth-child(1){--k:0}.stage-words span:nth-child(2){--k:1}.stage-words span:nth-child(3){--k:2}.stage-words span:nth-child(4){--k:3}
+.stage-flash{position:absolute;inset:0;z-index:3;pointer-events:none;mix-blend-mode:screen;
+  background:radial-gradient(40% 50% at 60% 50%,rgba(255,235,210,.85),rgba(var(--c1),.4) 40%,transparent 70%);opacity:var(--flash)}
+.stage-hud{position:absolute;left:50%;bottom:28px;translate:-50% 0;z-index:4;display:flex;align-items:center;gap:14px;
+  font:600 .68rem/1 var(--sans,inherit);letter-spacing:.22em;text-transform:uppercase;color:rgba(255,245,230,.7)}
+.hud-bar{position:relative;width:min(340px,40vw);height:2px;background:rgba(255,255,255,.18);border-radius:2px}
+.hud-bar i{position:absolute;inset:0;transform-origin:left;transform:scaleX(var(--p));
+  background:linear-gradient(90deg,#b79cff,#5fe0d8,#ff7a93,#f2c46d);border-radius:2px;box-shadow:0 0 12px rgba(var(--c1),.9)}
+.hud-bar b{position:absolute;top:50%;left:calc(var(--k) * 33.333%);width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;
+  background:#0c090d;border:2px solid rgba(255,255,255,.35);transition:background .3s,border-color .3s,box-shadow .3s}
+#stage canvas{filter:drop-shadow(0 0 28px rgba(var(--c1),.45))}
+@media (max-width:760px){.stage-words,.stage-hud,.stage-flash{display:none}}

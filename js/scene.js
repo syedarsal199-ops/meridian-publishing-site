@@ -118,7 +118,7 @@
   })();
 
   /* ---------------- objects ---------------- */
-  var PAGES = 24;
+  var PAGES = 40;
   var objs = [];
 
   function obj(sx, sy, sz, col) {
@@ -133,7 +133,7 @@
     var o = obj(2.5, 0.02, 3.5, i % 4 === 0 ? PAPER_D : PAPER);
     var a = (i / PAGES) * Math.PI * 2;
     o.start = {
-      x: 3.1 + Math.cos(a) * (1.7 + (i % 5) * 0.38),
+      x: 3.1 + Math.cos(a) * (1.4 + (i % 6) * 0.42),
       y: Math.sin(a * 1.7) * 1.7 + (i % 7 - 3) * 0.3,
       z: Math.sin(a) * 2.2 - (i % 4) * 0.5,
       rx: (i % 9 - 4) * 0.2, ry: a * 0.85, rz: (i % 6 - 2.5) * 0.24
@@ -204,7 +204,7 @@
     dust.appendChild(m);
   }
   host.appendChild(dust);
-  var lastC = '';
+  var lastC = '', words = host.querySelectorAll('.stage-words span');
 
   gl.enable(gl.DEPTH_TEST);
 
@@ -298,12 +298,16 @@
       var g = ease(cl01((gather - lag * 0.5) / (1 - lag * 0.5)));
       var idle = 1 - g;
 
-      m.pos[0] = st.x + (en.x - st.x) * g + Math.sin(t * 0.33 + m.ph) * 0.34 * idle;
+      /* vortex: loose pages orbit the book-to-be, the orbit tightens as they gather */
+      var sw = idle * (p * 7.0 + t * 0.12), csw = Math.cos(sw), ssw = Math.sin(sw);
+      var ox = st.x - 1.2, oz = st.z;
+      var vx = 1.2 + ox * csw - oz * ssw, vz = ox * ssw + oz * csw;
+      m.pos[0] = vx + (en.x - vx) * g + Math.sin(t * 0.33 + m.ph) * 0.34 * idle;
       m.pos[1] = (st.y + (en.y - st.y) * g) * (g > 0.9 ? 1 - square * 0.4 : 1)
                  + Math.cos(t * 0.27 + m.ph) * 0.3 * idle;
-      m.pos[2] = st.z + (en.z - st.z) * g + Math.sin(t * 0.21 + m.ph * 1.3) * 0.26 * idle;
+      m.pos[2] = vz + (en.z - vz) * g + Math.sin(t * 0.21 + m.ph * 1.3) * 0.26 * idle;
       m.rot[0] = st.rx + (en.rx - st.rx) * g + idle * Math.sin(t * 0.4 + i) * 0.13;
-      m.rot[1] = st.ry + (en.ry - st.ry) * g;
+      m.rot[1] = st.ry + sw + (en.ry - st.ry - sw) * g;
       m.rot[2] = st.rz + (en.rz - st.rz) * g + idle * Math.cos(t * 0.35 + i) * 0.11;
     }
 
@@ -322,7 +326,7 @@
     var bx = 2.7 - side * 5.0;
     var by = -0.35 + stand * 0.25 + Math.sin(t * 0.22) * 0.06;
     var rx = -0.5 - stand * 1.0 + Math.sin(t * 0.18) * 0.02;
-    var ry = 0.52 - gather * 0.22 + stand * 0.2 + Math.sin(t * 0.13) * 0.035;
+    var ry = 0.52 - gather * 0.22 + stand * 0.2 + Math.sin(t * 0.13) * 0.035 + Math.sin(t * 0.45) * 0.28 * stand;
     var rz = stand * 0.05;
     var sc = 1 + square * 0.12 + stand * 0.16;
 
@@ -372,6 +376,12 @@
     gl.uniform3fv(uClaret, fc); gl.uniform3fv(uBrass, bc);
     var c1 = palAt(p,'c1'), c2 = palAt(p,'c2');
     var cs = c1.map(Math.round).join(',') + '|' + c2.map(Math.round).join(',');
+    host.style.setProperty('--p', p.toFixed(3));
+    for (var wi = 0; wi < words.length; wi++) {
+      var d = p * 3 - wi;
+      words[wi].style.opacity = Math.max(0, 1 - Math.abs(d) * 1.5).toFixed(3);
+      words[wi].style.transform = 'translateX(' + (-d * 45).toFixed(2) + 'vw) scale(' + (1 + Math.abs(d) * 0.25).toFixed(3) + ')';
+    } host.style.setProperty('--flash', Math.max(0, 1 - Math.abs(p - 0.64) * 9).toFixed(3));
     if (cs !== lastC) { lastC = cs; var sp = cs.split('|'); host.style.setProperty('--c1', sp[0]); host.style.setProperty('--c2', sp[1]); }
     gl.uniform3f(uEye, ex, ey, ez);
     gl.uniform1f(uClaretI, 0.42 + bind * 0.18 + Math.sin(t * 0.6) * 0.05);
@@ -406,3 +416,8 @@
   host.classList.add('stage--live');
   running = true; frame();
 })();
+/* HUD dots light up as each stage is reached */
+(function(){var h=document.getElementById('stage');if(!h)return;var b=h.querySelectorAll('.hud-bar b');if(!b.length)return;
+ new MutationObserver(function(){var p=parseFloat(h.style.getPropertyValue('--p'))||0;
+  for(var i=0;i<b.length;i++){var on=p>=i/3-0.02;b[i].style.background=on?'#fff':'';b[i].style.borderColor=on?'#fff':'';b[i].style.boxShadow=on?'0 0 12px rgba('+h.style.getPropertyValue('--c1')+',1)':'';}
+ }).observe(h,{attributes:true,attributeFilter:['style']});})();
