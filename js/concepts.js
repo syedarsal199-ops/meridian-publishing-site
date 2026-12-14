@@ -50,7 +50,7 @@
         var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
         cancelAnimationFrame(raf);
         raf = requestAnimationFrame(function () {
-          book.style.transform = 'rotateY(' + (-24 + x * 26) + 'deg) rotateX(' + (6 - y * 14) + 'deg)';
+          book.style.transform = 'rotateY(' + (x * 14) + 'deg) rotateX(' + (-y * 10) + 'deg) translateY(-6px)';
         });
       });
       stage.addEventListener('pointerleave', function () { book.style.transform = ''; });

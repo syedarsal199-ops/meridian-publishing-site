@@ -4010,3 +4010,17 @@ input[type="range"]#wc { width: 100%; accent-color: var(--gold); height: 26px; c
 .forge-stage::before{content:'';position:absolute;inset:-6% 4% 10%;z-index:0;border-radius:50%;background:radial-gradient(closest-side,rgba(142,31,47,.14),transparent);pointer-events:none}
 @media (max-width:760px){.hfan span{left:-56px;top:-110px;width:112px}.hfan img{width:112px}.hfan span{transform:rotate(calc((var(--i) - 2) * 13deg)) translateY(-6px)}}
 @media (prefers-reduced-motion:reduce){.hfan span{animation:none;opacity:1}}
+
+/* ===== Hero: the live book is the centre book of the fan ===== */
+.forge-stage .forge-book{width:176px;transform:rotateY(0) rotateX(0);margin-block:28px 18px}
+.forge-stage .forge-book .fb-spine,.forge-stage .forge-book .fb-pages{display:none}
+.forge-stage .fb-front{padding:20px 16px 16px 18px;border-radius:2px 5px 5px 2px;box-shadow:0 28px 44px -14px rgba(23,18,15,.6),inset 4px 0 6px -3px rgba(0,0,0,.45)}
+.forge-stage .fb-front::before{width:6px;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.12))}
+.forge-stage .fb-title{font-size:1.15rem}
+.forge-stage .fb-kind{font-size:.55rem}
+.forge-stage .fb-author{font-size:.62rem}
+.forge-stage .fb-rule{margin:10px 0 8px;width:32px}
+.forge-stage .fb-imprint{margin-top:12px}
+.hfan span{top:-124px}
+@media (max-width:760px){.forge-stage .forge-book{width:132px}.forge-stage .fb-title{font-size:.95rem}.hfan span{top:-88px}}
+.forge-stage .forge-book{margin-block:48px 30px}
