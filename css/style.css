@@ -3648,3 +3648,6 @@ input[type="range"]#wc { width: 100%; accent-color: var(--gold); height: 26px; c
 .sp-store{font:600 .85rem/1 var(--display,serif);letter-spacing:.01em}
 .sp-gold{background:linear-gradient(135deg,#f2c46d,#c98a2b);color:#2a1606;border:0;font-weight:700}
 @media (max-width:1100px){.stage-props{display:none}}
+
+.sp-covers .cv{width:56px;height:84px;object-fit:cover;display:block}
+.sp-covers{gap:12px}

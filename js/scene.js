@@ -47,7 +47,7 @@
 
   var FS =
     'precision mediump float;' +
-    'varying vec3 vN, vW, vC; varying vec4 vL; uniform vec3 uRim, uKeyCol, uFogCol;' +
+    'varying vec3 vN, vW, vC; varying vec4 vL; uniform vec3 uRim, uKeyCol, uFogCol; uniform sampler2D uTex; uniform float uTexOn;' +
     'uniform vec3 uKeyDir, uClaret, uBrass, uEye;' +
     'uniform float uClaretI, uBrassI, uFogN, uFogF;' +
     'void main(){' +
@@ -55,7 +55,7 @@
     '  vec3 V = normalize(uEye - vW);' +
     /* key light, warm */
     '  float kd = max(dot(N, normalize(uKeyDir)), 0.0);' +
-    '  vec3 base = vC;' +'  if (vL.w > 0.5 && abs(vL.y) > 0.45) {' +'    float inX = step(-0.38, vL.x) * step(vL.x, 0.38) * step(-0.42, vL.z) * step(vL.z, 0.40);' +'    float ln = step(0.62, fract((vL.z + 0.5) * 30.0));' +'    float rag = step(vL.x, 0.38 - 0.28 * fract(sin(floor((vL.z + 0.5) * 30.0) * 91.7) * 43758.5));' +'    base *= 1.0 - inX * ln * rag * 0.34;' +'  }' +'  vec3 col = base * (0.30 + 0.80 * kd * uKeyCol);' +
+    '  vec3 base = vC;' +'  if (vL.w > 0.5 && abs(vL.y) > 0.45) {' +'    float inX = step(-0.38, vL.x) * step(vL.x, 0.38) * step(-0.42, vL.z) * step(vL.z, 0.40);' +'    float ln = step(0.62, fract((vL.z + 0.5) * 30.0));' +'    float rag = step(vL.x, 0.38 - 0.28 * fract(sin(floor((vL.z + 0.5) * 30.0) * 91.7) * 43758.5));' +'    base *= 1.0 - inX * ln * rag * 0.34;' +'  }' +'  if (vL.w > 1.5 && abs(vL.y) > 0.45 && uTexOn > 0.5) { vec2 tuv = vL.w > 2.5 ? vec2(vL.x + 0.5, 0.5 - vL.z) : vec2(vL.x + 0.5, vL.z + 0.5); base = texture2D(uTex, tuv).rgb * 1.15; }' +'  vec3 col = base * (0.30 + 0.80 * kd * uKeyCol);' +
     /* specular sheen so the cover reads as cloth-over-board */
     '  vec3 H = normalize(normalize(uKeyDir) + V);' +
     '  col += vec3(1.0,0.96,0.90) * pow(max(dot(N,H),0.0), 26.0) * 0.20;' +
@@ -172,7 +172,7 @@
   (function () {
     var k = 0;
     for (var o = 0; o < objs.length; o++) {
-      var isPage = o < PAGES ? 1 : 0;
+      var isPage = o < PAGES ? 1 : (objs[o] === front ? 2 : objs[o] === back ? 3 : 0);
       for (var v = 0; v < BOX.count; v++) {
         locArr[k++] = BOX.pos[v*3]; locArr[k++] = BOX.pos[v*3+1]; locArr[k++] = BOX.pos[v*3+2]; locArr[k++] = isPage;
       }
@@ -204,6 +204,19 @@
     dust.appendChild(m);
   }
   host.appendChild(dust);
+  var uTex = gl.getUniformLocation(prog, 'uTex'), uTexOn = gl.getUniformLocation(prog, 'uTexOn'), texOn = 0;
+  var tex = gl.createTexture(), cimg = new Image();
+  cimg.onload = function () {
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, cimg);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    texOn = 1;
+  };
+  cimg.src = 'images/covers/long-road-home.webp';
   var lastC = '', words = host.querySelectorAll('.stage-words span'), groups = host.querySelectorAll('.sp-g'), panels = document.querySelectorAll('.stage-panel');
 
   gl.enable(gl.DEPTH_TEST);
@@ -372,6 +385,7 @@
     gl.uniformMatrix4fv(uView, false, view);
     gl.uniform3f(uKeyDir, 0.5, 0.78, 0.62);
     var kc = palAt(p,'key'), rc = palAt(p,'rim'), fc = palAt(p,'fill'), bc = palAt(p,'bounce'), oc = palAt(p,'fog');
+    gl.uniform1f(uTexOn, texOn); gl.uniform1i(uTex, 0); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex);
     gl.uniform3fv(uKeyCol, kc); gl.uniform3fv(uRim, rc); gl.uniform3fv(uFogCol, oc);
     gl.uniform3fv(uClaret, fc); gl.uniform3fv(uBrass, bc);
     var c1 = palAt(p,'c1'), c2 = palAt(p,'c2');
