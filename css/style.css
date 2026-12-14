@@ -3576,3 +3576,13 @@ input[type="range"]#wc { width: 100%; accent-color: var(--gold); height: 26px; c
 .to-top:hover{background:#a3283a}
 .to-top:focus-visible{outline:3px solid #d9596a;outline-offset:3px}
 @media (hover:none){.spine:hover{filter:none}}
+
+/* ===== Forge cover artwork, one illustration per genre ===== */
+.forge-book .fb-front{z-index:2;background:linear-gradient(180deg,transparent 0%,transparent 38%,rgba(10,6,8,.55) 62%,rgba(10,6,8,.9) 100%);color:#fff8ec}
+.fb-art{position:absolute;inset:0;border-radius:2px 7px 7px 2px;overflow:hidden;z-index:1}
+.fb-art svg{position:absolute;inset:0;width:100%;height:100%;opacity:0;transform:scale(1.06);transition:opacity .7s var(--ease),transform 1.2s var(--ease)}
+.forge-book[data-genre="memoir"] .art-memoir,.forge-book[data-genre="business"] .art-business,
+.forge-book[data-genre="fiction"] .art-fiction,.forge-book[data-genre="selfhelp"] .art-selfhelp{opacity:1;transform:scale(1)}
+.forge-book .fb-kind{opacity:.92;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.forge-book .fb-title,.forge-book .fb-author{text-shadow:0 2px 14px rgba(0,0,0,.55)}
+.forge-book .fb-front{transform:translateZ(1px);padding-left:34px}.fb-art{transform:translateZ(0)}
