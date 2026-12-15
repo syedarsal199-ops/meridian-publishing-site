@@ -1125,7 +1125,7 @@ section { position: relative; }
   border-bottom: 1px solid var(--rule-on-ink);
 }
 .foot-grid > div:first-child p { font-size: 0.92rem; color: var(--on-ink-soft); max-width: 32ch; margin-top: 18px; }
-.foot-col h4 {
+.foot-col h4, .foot-col .foot-h {
   font-family: var(--sans);
   font-size: 0.72rem;
   font-weight: 700;
@@ -4052,3 +4052,4 @@ input[type="range"]#wc { width: 100%; accent-color: var(--gold); height: 26px; c
 .hero--botanical .forge-stage::before{background:radial-gradient(closest-side,rgba(255,220,160,.18),transparent)}
 @media (max-width:760px){.hero-bg::after{background:linear-gradient(180deg,rgba(8,34,36,.92) 0%,rgba(8,34,36,.8) 55%,rgba(8,34,36,.55) 100%)}}
 @media (prefers-reduced-motion:reduce){.hero-bg{animation:none}}
+.foot-col .foot-h{margin-top:0}

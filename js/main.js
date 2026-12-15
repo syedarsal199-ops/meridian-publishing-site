@@ -456,7 +456,7 @@
             '<div><dt>' + d[5] + '</dt><dd>' + d[4] + '</dd></div>'
           + '<div><dt>' + d[7] + '</dt><dd>' + d[6] + '</dd></div>'
           + '<div><dt>' + d[9] + '</dt><dd>' + d[8] + '</dd></div>';
-        link.setAttribute('href', d[0] + '.html');
+        link.setAttribute('href', '/' + d[0]);
       }
 
       items.forEach(function (b, i) {
@@ -468,7 +468,7 @@
         b.addEventListener('click', function () {
           var panel = document.getElementById('catPanel');
           var panelHidden = !panel || getComputedStyle(panel).display === 'none';
-          if (panelHidden || cur === i) { window.location.href = CAT[i][0] + '.html'; }
+          if (panelHidden || cur === i) { window.location.href = '/' + CAT[i][0]; }
           else { show(i); }
         });
         b.addEventListener('keydown', function (e) {
@@ -477,7 +477,7 @@
           if (e.key === 'ArrowUp')   next = (i - 1 + items.length) % items.length;
           if (next !== null) { e.preventDefault(); items[next].focus(); }
           if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault(); window.location.href = CAT[i][0] + '.html';
+            e.preventDefault(); window.location.href = '/' + CAT[i][0];
           }
         });
       });

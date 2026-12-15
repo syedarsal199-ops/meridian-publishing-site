@@ -23,7 +23,7 @@
       var q = new URLSearchParams();
       if (tIn.value.trim()) q.set('title', tIn.value.trim());
       q.set('genre', genre);
-      go.href = 'contact.html?' + q.toString();
+      go.href = '/contact?' + q.toString();
       if (pulse && !reduced) {
         book.classList.remove('pulse'); void book.offsetWidth; book.classList.add('pulse');
       }
