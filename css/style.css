@@ -4024,3 +4024,31 @@ input[type="range"]#wc { width: 100%; accent-color: var(--gold); height: 26px; c
 .hfan span{top:-124px}
 @media (max-width:760px){.forge-stage .forge-book{width:132px}.forge-stage .fb-title{font-size:.95rem}.hfan span{top:-88px}}
 .forge-stage .forge-book{margin-block:48px 30px}
+
+/* ===== Hero background: botanical endpaper (deep teal, rose and gold flowers) ===== */
+.hero--botanical{position:relative;overflow:hidden;background:#0f3a3e}
+.hero--botanical > *:not(.hero-bg){position:relative;z-index:1}
+.hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%237fb8a8' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M20 230 C60 170 40 120 90 90 S170 60 220 10'/%3E%3Cpath d='M90 90 C80 60 100 40 120 30'/%3E%3Cpath d='M150 60 C170 80 200 80 220 70'/%3E%3C/g%3E%3Cg fill='%232f7a6c'%3E%3Cpath d='M60 150 c-20 -10 -30 -30 -24 -46 c18 4 30 22 24 46z'/%3E%3Cpath d='M120 30 c-6 -20 4 -34 22 -36 c2 18 -8 32 -22 36z'/%3E%3Cpath d='M190 40 c20 -8 36 0 40 14 c-18 8 -32 2 -40 -14z'/%3E%3C/g%3E%3Cg%3E%3Ccircle cx='90' cy='90' r='22' fill='%23d9596a'/%3E%3Ccircle cx='90' cy='90' r='13' fill='%23f39aa6'/%3E%3Ccircle cx='90' cy='90' r='5' fill='%23f2c46d'/%3E%3Ccircle cx='200' cy='150' r='16' fill='%23f2c46d'/%3E%3Ccircle cx='200' cy='150' r='7' fill='%23fff1cc'/%3E%3Ccircle cx='30' cy='40' r='12' fill='%23b8324a'/%3E%3Ccircle cx='150' cy='210' r='9' fill='%23f39aa6'/%3E%3C/g%3E%3C/svg%3E") 0 0/240px,
+  radial-gradient(80% 80% at 75% 40%,#145056,#0a2a2d);
+  animation:heroVine 60s linear infinite}
+@keyframes heroVine{to{background-position:240px 240px,0 0}}
+.hero-bg::before{content:'';position:absolute;inset:0;opacity:.3;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.7'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E")}
+.hero-bg::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(8,34,36,.95) 0%,rgba(8,34,36,.84) 40%,rgba(8,34,36,.2) 72%),radial-gradient(34% 46% at 74% 46%,rgba(255,220,160,.25),transparent 70%)}
+.hero--botanical h1{color:#fff8ee}
+.hero--botanical h1 em{color:#ff9aa8}
+.hero--botanical .lede{color:#e3d6c8}
+.hero--botanical .eyebrow{color:#f2c46d}
+.hero--botanical .eyebrow::before{background:#f2c46d}
+.hero--botanical .btn:not(.btn--gold){color:#fff8ee;border-color:rgba(255,255,255,.4);background:transparent}
+.hero--botanical .btn:not(.btn--gold):hover{background:#fff8ee;color:#0f3a3e}
+.hero--botanical .hero-proof{border-color:rgba(255,255,255,.15)}
+.hero--botanical .hero-proof b{color:#f2c46d}
+.hero--botanical .hero-proof span{color:#cbbfb3}
+.hero--botanical .scribble{color:#f2c46d}
+.hero--botanical .scribble svg path{stroke:#f2c46d}
+.hero--botanical .forge-stage::before{background:radial-gradient(closest-side,rgba(255,220,160,.18),transparent)}
+@media (max-width:760px){.hero-bg::after{background:linear-gradient(180deg,rgba(8,34,36,.92) 0%,rgba(8,34,36,.8) 55%,rgba(8,34,36,.55) 100%)}}
+@media (prefers-reduced-motion:reduce){.hero-bg{animation:none}}
