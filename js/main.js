@@ -582,25 +582,22 @@
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var GENRES = [
-    {key:'memoir',   label:'Memoirs',     cls:'c-memoir'},
+    {key:'all',      label:'All covers',  cls:'c-memoir'},
+    {key:'memoir',   label:'Memoir',      cls:'c-memoir'},
     {key:'business', label:'Business',    cls:'c-business'},
     {key:'selfhelp', label:'Self Help',   cls:'c-selfhelp'},
-    {key:'fantasy',  label:'Fantasy',     cls:'c-fantasy'},
     {key:'thriller', label:'Thriller',    cls:'c-thriller'},
-    {key:'romance',  label:'Romance',     cls:'c-romance'},
-    {key:'children', label:'Children',    cls:'c-children'},
+    {key:'romance',  label:'Fiction',     cls:'c-romance'},
     {key:'nonfic',   label:'Non-Fiction', cls:'c-nonfic'}
   ];
-
   var BOOKS = {
-    memoir:[['The Long Road Home','','Cover design','images/covers/long-road-home.webp'],['Letters from Kano','','Cover &amp; interior','images/covers/letters-from-kano.webp'],['Rooted','','Cover &amp; interior'],['Salt and Smoke','','Cover, print &amp; ebook'],['The Year of Quiet','','Cover design'],['Crossing the Divide','','Cover, print &amp; ebook']],
-    business:[['Built to Scale','','Cover design','images/covers/built-to-scale.webp'],["The Founder's Playbook",'','Cover &amp; interior'],['Quiet Leverage','','Cover &amp; interior'],['The Margin Habit','','Cover, print &amp; ebook'],['Hire Slow, Fire Kind','','Cover design'],['Signal Over Noise','','Cover &amp; interior']],
-    selfhelp:[['Quiet Confidence','','Cover, print &amp; ebook','images/covers/quiet-confidence.webp'],['The Steady Hour','','Cover &amp; interior','images/covers/steady-hour.webp'],['Letting Go, Moving On','','Cover design'],['Begin Again, Slowly','','Cover, print &amp; ebook'],['Permission Granted','','Cover design'],['The Honest Inventory','','Cover &amp; interior']],
-    fantasy:[['Ashes of Eldermoor','','Cover, print &amp; ebook'],['The Hollow Crown','','Cover design'],['Saltbound','','Cover &amp; interior'],['The Last Cartographer','','Cover, print &amp; ebook'],['Thornfield Rising','','Cover design'],['Wyrmsong','','Cover &amp; interior']],
-    thriller:[['The Tenth Witness','','Cover, print &amp; ebook','images/covers/tenth-witness.webp'],['Cold Harbour','','Cover design','images/covers/cold-harbour.webp'],['The Quiet Room','','Cover &amp; interior'],['Cold Open','','Cover, print &amp; ebook'],['The Understudy','','Cover design'],['Blackwater Exit','','Cover &amp; interior']],
-    romance:[['Emberwright','','Cover, print &amp; ebook','images/covers/emberwright.webp'],['The Lighthouse Year','','Cover design','images/covers/lighthouse-year.webp'],['Borrowed Summers','','Cover &amp; interior'],['The Understanding','','Cover, print &amp; ebook'],['Two Weeks in Lisbon','','Cover design'],['Late to the Party','','Cover &amp; interior']],
-    children:[['The Boy Who Counted Stars','','Cover, print &amp; ebook'],['Mabel and the Moon Fox','','Cover design'],['Where the Kites Go','','Cover &amp; interior'],['The Bravest Small Thing','','Cover, print &amp; ebook'],['One More Sleep','','Cover design'],['The Lighthouse Cat','','Cover &amp; interior']],
-    nonfic:[['Hands That Build','','Cover, print &amp; ebook','images/covers/hands-that-build.webp'],['Table for Twelve','','Cover design','images/covers/table-for-twelve.webp'],['Concrete and Memory','','Cover &amp; interior'],['A Short History of Doubt','','Cover, print &amp; ebook'],['The Tide Tables','','Cover design'],['Hand, Tool, Object','','Cover &amp; interior']]
+    all:[['The Long Road Home','','Memoir cover concept','images/covers/long-road-home.webp'],['The Tenth Witness','','Thriller cover concept','images/covers/tenth-witness.webp'],['Built to Scale','','Business cover concept','images/covers/built-to-scale.webp'],['Emberwright','','Romance cover concept','images/covers/emberwright.webp'],['Quiet Confidence','','Self-help cover concept','images/covers/quiet-confidence.webp'],['Letters from Kano','','Memoir cover concept','images/covers/letters-from-kano.webp'],['Cold Harbour','','Thriller cover concept','images/covers/cold-harbour.webp'],['Hands That Build','','Non-fiction cover concept','images/covers/hands-that-build.webp'],['The Lighthouse Year','','Fiction cover concept','images/covers/lighthouse-year.webp'],['The Steady Hour','','Self-help cover concept','images/covers/steady-hour.webp'],['Table for Twelve','','Lifestyle cover concept','images/covers/table-for-twelve.webp']],
+    memoir:[['The Long Road Home','','Memoir cover concept','images/covers/long-road-home.webp'],['Letters from Kano','','Memoir cover concept','images/covers/letters-from-kano.webp']],
+    business:[['Built to Scale','','Business cover concept','images/covers/built-to-scale.webp'],['Hands That Build','','Non-fiction cover concept','images/covers/hands-that-build.webp']],
+    selfhelp:[['Quiet Confidence','','Self-help cover concept','images/covers/quiet-confidence.webp'],['The Steady Hour','','Self-help cover concept','images/covers/steady-hour.webp']],
+    thriller:[['The Tenth Witness','','Thriller cover concept','images/covers/tenth-witness.webp'],['Cold Harbour','','Thriller cover concept','images/covers/cold-harbour.webp']],
+    romance:[['Emberwright','','Romance cover concept','images/covers/emberwright.webp'],['The Lighthouse Year','','Fiction cover concept','images/covers/lighthouse-year.webp']],
+    nonfic:[['Hands That Build','','Non-fiction cover concept','images/covers/hands-that-build.webp'],['Table for Twelve','','Lifestyle cover concept','images/covers/table-for-twelve.webp'],['Built to Scale','','Business cover concept','images/covers/built-to-scale.webp']]
   };
 
   var railEl   = document.getElementById('rail');
@@ -617,12 +614,12 @@
   (function(){
     var all = [];
     GENRES.forEach(function(g){
-      BOOKS[g.key].forEach(function(b){ all.push({t:b[0], cls:g.cls}); });
+      if (g.key !== 'all') BOOKS[g.key].forEach(function(b){ all.push({t:b[0], cls:g.cls, img:b[3]}); });
     });
     var html = '';
     for (var i=0;i<54;i++){
       var b = all[i % all.length];
-      html += '<div class="'+b.cls+'"><span>Kingsley</span><b>'+b.t+'</b></div>';
+      html += '<div class="'+b.cls+' has-img"><img src="'+b.img+'" alt="" loading="lazy"></div>';
     }
     collageEl.innerHTML = html;
   })();
@@ -779,7 +776,22 @@
     if(e.key==='ArrowLeft'){ e.preventDefault(); step(-1); }
   });
 
-  render('memoir');
+  render('all');
+
+  /* ---------- autoplay: runs on its own, pauses while the visitor is in control ---------- */
+  var auto = null, idleT = null, visible = false;
+  function play(){ if (reduced || auto || !visible) return; auto = setInterval(function(){
+      var max = railEl.scrollWidth - railEl.clientWidth;
+      if (railEl.scrollLeft >= max - 8) railEl.scrollTo({left:0, behavior:'smooth'}); else step(1);
+    }, 3200); }
+  function pause(){ clearInterval(auto); auto = null; clearTimeout(idleT); idleT = setTimeout(play, 7000); }
+  ['pointerdown','wheel','touchstart','keydown'].forEach(function(ev){ railEl.addEventListener(ev, pause, {passive:true}); });
+  railEl.addEventListener('pointerenter', function(e){ if (e.pointerType === 'mouse') { clearInterval(auto); auto = null; } });
+  railEl.addEventListener('pointerleave', function(e){ if (e.pointerType === 'mouse') { clearTimeout(idleT); idleT = setTimeout(play, 1500); } });
+  ['prev','next'].forEach(function(id){ document.getElementById(id).addEventListener('click', pause); });
+  genresEl.addEventListener('click', pause);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ visible = es[0].isIntersecting; if (visible) play(); else { clearInterval(auto); auto = null; } }, {threshold:.25}).observe(railEl);
+  else { visible = true; play(); }
 })();
 /* Back to top: appears after the first screen */
 (function(){
