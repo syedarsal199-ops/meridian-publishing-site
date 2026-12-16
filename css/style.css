@@ -4053,3 +4053,29 @@ input[type="range"]#wc { width: 100%; accent-color: var(--gold); height: 26px; c
 @media (max-width:760px){.hero-bg::after{background:linear-gradient(180deg,rgba(8,34,36,.92) 0%,rgba(8,34,36,.8) 55%,rgba(8,34,36,.55) 100%)}}
 @media (prefers-reduced-motion:reduce){.hero-bg{animation:none}}
 .foot-col .foot-h{margin-top:0}
+
+/* ===== Retailer strip: "your book, on every shelf" ===== */
+.strip--shelf{position:relative;padding-block:26px;border:0;background:linear-gradient(180deg,#140f12,#1d1418);
+  box-shadow:inset 0 1px 0 rgba(242,196,109,.35),inset 0 -1px 0 rgba(242,196,109,.35)}
+.strip--shelf::before,.strip--shelf::after{content:'';position:absolute;left:0;right:0;height:4px;
+  background:repeating-linear-gradient(90deg,#8e1f2f 0 6px,#c79a42 6px 12px);opacity:.85}
+.strip--shelf::before{top:0}.strip--shelf::after{bottom:0}
+.strip--shelf .strip-label{display:grid;gap:4px;margin:0 34px 0 0;padding-right:34px;border-right:1px solid rgba(242,196,109,.25);color:#cdbfb2}
+.strip--shelf .strip-label span{font-size:.64rem;letter-spacing:.24em}
+.strip--shelf .strip-label em{font:500 1.45rem/1 'Caveat',cursive;letter-spacing:0;text-transform:none;color:#f2c46d}
+.strip--shelf .marquee-track{gap:14px;animation-duration:46s}
+.strip--shelf .mq-dup{display:contents}
+.strip--shelf .marquee span.mq-i{display:inline-flex;align-items:center;gap:12px;padding:10px 20px 10px 14px;border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1);
+  font-family:inherit;font-size:inherit;color:inherit;transition:border-color .3s,background .3s,transform .3s}
+.mq-i i{width:9px;height:26px;border-radius:2px;background:linear-gradient(180deg,var(--c),color-mix(in srgb,var(--c) 40%,#000));box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 0 14px color-mix(in srgb,var(--c) 55%,transparent)}
+.mq-i b{font-family:var(--display);font-style:italic;font-weight:600;font-size:1.22rem;letter-spacing:-.01em;
+  background:linear-gradient(180deg,#fff6e6 20%,var(--c) 130%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mq-i small{font-size:.62rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#a99d93}
+.strip--shelf .marquee span.mq-i:hover{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);transform:translateY(-2px)}
+@media (max-width:760px){
+  .strip--shelf .strip-inner{flex-direction:column;align-items:flex-start;gap:14px}
+  .strip--shelf .strip-label{border:0;padding:0;margin:0}
+  .strip--shelf .marquee{width:100%}
+  .mq-i b{font-size:1.05rem}
+}
