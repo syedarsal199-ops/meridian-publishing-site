@@ -4374,3 +4374,4 @@ main:has(> .phero) .field input:focus,main:has(> .phero) .field select:focus,mai
 .flip-book .flip-gutter::before{left:calc(50% + 22px);width:10px}
 .flip-book .flip-gutter::before{left:calc(50% - 5px);transform:rotate(.6deg)}
 @media (min-width:900px) and (max-width:1200px){.page-r-end,.leaf .front{padding-left:44px}.page-l,.leaf .back{padding-right:40px}}
+.ct-social{font-size:.88rem;margin-top:6px}.ct-social a{color:var(--gold);font-weight:600}
