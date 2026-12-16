@@ -4358,3 +4358,19 @@ main:has(> .phero) .band--paper2{background:radial-gradient(60% 80% at 100% 0%,r
 /* Contact form fields */
 main:has(> .phero) .field input,main:has(> .phero) .field select,main:has(> .phero) .field textarea{border-radius:10px;background:#fff;transition:border-color .25s,box-shadow .25s}
 main:has(> .phero) .field input:focus,main:has(> .phero) .field select:focus,main:has(> .phero) .field textarea:focus{border-color:#8e1f2f;box-shadow:0 0 0 4px rgba(142,31,47,.12)}
+
+/* ===== Flipbook: phones and small windows get the readable cards instead ===== */
+@media (max-width:899px){
+  .diff-band.flip-on .flip{display:none}
+  .diff-band.flip-on .diffs{position:static;width:auto;height:auto;overflow:visible;clip:auto}
+}
+@media (min-width:900px) and (max-width:1200px){
+  .flip-book .pg-open{font-size:1.35rem}
+  .flip-book .pg-ask{font-size:1.2rem}
+  .flip-book .leaf h3{font-size:1.4rem}
+  .flip-book .leaf .front p,.flip-book .pg-open-sub{font-size:.86rem;line-height:1.6}
+  .page-l,.page-r-end,.leaf .face{padding:26px 26px 30px}
+}
+.flip-book .flip-gutter::before{left:calc(50% + 22px);width:10px}
+.flip-book .flip-gutter::before{left:calc(50% - 5px);transform:rotate(.6deg)}
+@media (min-width:900px) and (max-width:1200px){.page-r-end,.leaf .front{padding-left:44px}.page-l,.leaf .back{padding-right:40px}}
